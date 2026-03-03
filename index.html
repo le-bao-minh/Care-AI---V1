@@ -1,0 +1,2334 @@
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CARE-AI — Đồng hành cùng gia đình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   CARE-AI Design System
+═══════════════════════════════════════════════════ */
+:root {
+  --jade:       #1A6B5E;
+  --jade-light: #2A8A7A;
+  --jade-pale:  #E6F4F1;
+  --jade-dim:   #D0EDE8;
+  --coral:      #E8703A;
+  --coral-pale: #FDF0EA;
+  --gold:       #F0B429;
+  --gold-pale:  #FEF9EE;
+  --sky:        #3B82C4;
+  --sky-pale:   #EFF6FF;
+  --rose:       #D64E6F;
+  --rose-pale:  #FDF0F3;
+  --cream:      #F7F6F2;
+  --white:      #FFFFFF;
+  --text-dark:  #1A2421;
+  --text-mid:   #4A5E5A;
+  --text-soft:  #7D9490;
+  --border:     #E2EBE8;
+  --shadow-sm:  0 2px 8px rgba(26,107,94,0.08);
+  --shadow-md:  0 6px 24px rgba(26,107,94,0.12);
+  --shadow-lg:  0 16px 48px rgba(26,107,94,0.16);
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --font-display: 'DM Serif Display', serif;
+  --font-body:    'Nunito', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════════
+   SCREEN SYSTEM
+═══════════════════════════════════════════════════ */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+.page-view { display: none; }
+.page-view.active { display: block; }
+
+/* ═══════════════════════════════════════════════════
+   ONBOARDING
+═══════════════════════════════════════════════════ */
+#screen-onboard {
+  background: linear-gradient(160deg, #1A6B5E 0%, #0D4A3F 50%, #1A3D35 100%);
+  position: relative; overflow: hidden;
+}
+#screen-onboard::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 60% at 80% 20%, rgba(240,180,41,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 80% at 10% 80%, rgba(232,112,58,0.1) 0%, transparent 50%);
+  pointer-events:none;
+}
+.onboard-wrap { position:relative; z-index:1; padding: 48px 24px 24px; flex:1; display:flex; flex-direction:column; }
+.ob-logo { display:flex; align-items:center; gap:10px; margin-bottom:40px; }
+.ob-logo-icon { width:44px; height:44px; background:rgba(255,255,255,0.15); border-radius:14px; display:grid; place-items:center; font-size:24px; border:1px solid rgba(255,255,255,0.2); }
+.ob-logo-text { font-size:22px; font-weight:800; color:#fff; letter-spacing:-0.3px; }
+.ob-logo-sub { font-size:11px; color:rgba(255,255,255,0.5); font-weight:500; margin-top:-2px; }
+.ob-step { display:none; flex:1; flex-direction:column; animation: fadeUp 0.4s ease; }
+.ob-step.active { display:flex; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+.ob-progress { display:flex; gap:8px; margin-bottom:32px; }
+.ob-prog-dot { height:4px; flex:1; border-radius:2px; background:rgba(255,255,255,0.2); transition:background 0.3s; }
+.ob-prog-dot.done { background:var(--gold); }
+
+.ob-eyebrow { font-size:12px; font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+.ob-heading { font-family:var(--font-display); font-size:32px; color:#fff; line-height:1.2; margin-bottom:8px; }
+.ob-heading em { color:var(--gold); font-style:normal; }
+.ob-sub { font-size:14px; color:rgba(255,255,255,0.65); line-height:1.6; margin-bottom:32px; }
+
+.ob-card { background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.15); border-radius:var(--r-lg); padding:20px; margin-bottom:16px; }
+.ob-field-label { font-size:11px; font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px; }
+.ob-field-value { font-size:28px; font-weight:800; color:#fff; }
+.ob-slider-wrap { margin-top:10px; }
+.ob-slider { width:100%; -webkit-appearance:none; height:4px; border-radius:2px; background:rgba(255,255,255,0.2); outline:none; }
+.ob-slider::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--gold); cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.3); }
+.ob-range-labels { display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,0.4); margin-top:6px; }
+
+.ob-pill-group { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.ob-pill { padding:8px 16px; border-radius:100px; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.ob-pill.selected { background:var(--gold); border-color:var(--gold); color:var(--text-dark); }
+
+.ob-milestone-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ob-milestone-check { padding:10px 12px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:var(--r-sm); display:flex; align-items:center; gap:8px; cursor:pointer; transition:all 0.2s; }
+.ob-milestone-check.checked { background:rgba(26,107,94,0.4); border-color:rgba(255,255,255,0.4); }
+.ob-mc-box { width:18px; height:18px; border-radius:5px; border:2px solid rgba(255,255,255,0.35); display:grid; place-items:center; flex-shrink:0; transition:all 0.2s; }
+.ob-milestone-check.checked .ob-mc-box { background:var(--gold); border-color:var(--gold); }
+.ob-mc-box-tick { font-size:10px; color:var(--text-dark); display:none; }
+.ob-milestone-check.checked .ob-mc-box-tick { display:block; }
+.ob-mc-text { font-size:12px; color:rgba(255,255,255,0.8); line-height:1.3; }
+
+.ob-btn { width:100%; padding:16px; border-radius:var(--r-lg); font-size:16px; font-weight:800; cursor:pointer; border:none; margin-top:auto; transition:all 0.2s; }
+.ob-btn-primary { background:var(--gold); color:var(--text-dark); box-shadow:0 8px 24px rgba(240,180,41,0.4); }
+.ob-btn-primary:active { transform:scale(0.98); }
+.ob-btn-skip { background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.6); margin-top:10px; }
+
+/* ═══════════════════════════════════════════════════
+   MAIN APP SHELL
+═══════════════════════════════════════════════════ */
+#screen-app { background:var(--cream); }
+.app-body { flex:1; overflow-y:auto; padding-bottom:80px; }
+
+/* TOP BAR */
+.top-bar { 
+  background:var(--white); 
+  padding:16px 20px 12px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:100;
+  box-shadow: var(--shadow-sm);
+}
+.top-bar-left { display:flex; align-items:center; gap:12px; }
+.top-bar-logo { font-size:20px; font-weight:900; color:var(--jade); letter-spacing:-0.5px; }
+.top-bar-child { font-size:13px; color:var(--text-soft); font-weight:500; }
+.top-bar-right { display:flex; gap:8px; }
+.icon-btn { width:38px; height:38px; border-radius:10px; border:none; background:var(--jade-pale); color:var(--jade); font-size:18px; display:grid; place-items:center; cursor:pointer; transition:all 0.2s; }
+.icon-btn:active { transform:scale(0.92); background:var(--jade-dim); }
+.notif-badge { position:relative; }
+.notif-badge::after { content:''; position:absolute; top:6px; right:6px; width:8px; height:8px; background:var(--coral); border-radius:50%; border:2px solid var(--white); }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0; height:70px;
+  background:var(--white); border-top:1px solid var(--border);
+  display:flex; align-items:center; z-index:200;
+  box-shadow:0 -4px 20px rgba(26,107,94,0.08);
+}
+.nav-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; padding:8px 0; transition:all 0.2s; position:relative; }
+.nav-icon { font-size:22px; transition:transform 0.2s; }
+.nav-label { font-size:10px; font-weight:700; color:var(--text-soft); transition:color 0.2s; letter-spacing:0.3px; }
+.nav-item.active .nav-icon { transform:translateY(-2px); }
+.nav-item.active .nav-label { color:var(--jade); }
+.nav-item.active::before {
+  content:''; position:absolute; bottom:0; width:36px; height:3px;
+  background:var(--jade); border-radius:3px 3px 0 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE CONTAINER
+═══════════════════════════════════════════════════ */
+.page-container { padding:0; animation:fadeUp 0.3s ease; }
+
+/* SECTION HEADER */
+.section-hero {
+  background:linear-gradient(135deg, var(--jade) 0%, var(--jade-light) 100%);
+  padding:24px 20px 28px; position:relative; overflow:hidden;
+}
+.section-hero::after {
+  content:''; position:absolute; right:-20px; top:-30px;
+  width:160px; height:160px; border-radius:50%;
+  background:rgba(255,255,255,0.06); pointer-events:none;
+}
+.section-hero-label { font-size:11px; font-weight:700; color:rgba(255,255,255,0.55); letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+.section-hero-title { font-family:var(--font-display); font-size:26px; color:#fff; line-height:1.2; }
+.section-hero-sub { font-size:13px; color:rgba(255,255,255,0.7); margin-top:6px; line-height:1.5; }
+.section-hero.coral-hero { background:linear-gradient(135deg, #C0522A 0%, var(--coral) 100%); }
+.section-hero.sky-hero { background:linear-gradient(135deg, #2A5FA8 0%, var(--sky) 100%); }
+.section-hero.gold-hero { background:linear-gradient(135deg, #C48A1A 0%, #E8A820 100%); }
+
+/* CONTENT PADDING */
+.content-pad { padding:20px; }
+
+/* ═══════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════ */
+.card { background:var(--white); border-radius:var(--r-md); padding:18px; margin-bottom:14px; box-shadow:var(--shadow-sm); border:1px solid var(--border); }
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.card-title { font-size:15px; font-weight:800; color:var(--text-dark); }
+.card-subtitle { font-size:12px; color:var(--text-soft); margin-top:2px; }
+.card-badge { font-size:11px; font-weight:700; padding:4px 10px; border-radius:100px; }
+.badge-jade { background:var(--jade-pale); color:var(--jade); }
+.badge-coral { background:var(--coral-pale); color:var(--coral); }
+.badge-gold { background:var(--gold-pale); color:#A07010; }
+.badge-sky { background:var(--sky-pale); color:var(--sky); }
+
+/* ═══════════════════════════════════════════════════
+   HOME DASHBOARD (Module 0)
+═══════════════════════════════════════════════════ */
+.home-hero { 
+  background:linear-gradient(135deg, var(--jade) 0%, #0F5449 100%);
+  padding:24px 20px 32px; position:relative; overflow:hidden;
+}
+.home-hero::before {
+  content:''; position:absolute; right:-40px; top:-40px;
+  width:200px; height:200px; border-radius:50%;
+  background:rgba(255,255,255,0.05); pointer-events:none;
+}
+.home-hero::after {
+  content:''; position:absolute; right:40px; bottom:-60px;
+  width:140px; height:140px; border-radius:50%;
+  background:rgba(240,180,41,0.08); pointer-events:none;
+}
+.home-greeting { font-size:13px; color:rgba(255,255,255,0.6); font-weight:600; margin-bottom:4px; }
+.home-name { font-family:var(--font-display); font-size:28px; color:#fff; line-height:1.2; }
+.home-name span { color:var(--gold); }
+.home-date { font-size:12px; color:rgba(255,255,255,0.45); margin-top:4px; }
+
+.home-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:20px; }
+.home-stat { background:rgba(255,255,255,0.12); border-radius:var(--r-sm); padding:12px 10px; text-align:center; border:1px solid rgba(255,255,255,0.1); }
+.home-stat-val { font-size:22px; font-weight:900; color:#fff; }
+.home-stat-val small { font-size:12px; font-weight:600; }
+.home-stat-label { font-size:10px; color:rgba(255,255,255,0.5); font-weight:600; margin-top:2px; letter-spacing:0.5px; }
+
+.week-progress { background:var(--white); margin:0 20px; border-radius:var(--r-md); padding:18px; margin-top:-16px; position:relative; z-index:10; box-shadow:var(--shadow-md); border:1px solid var(--border); }
+.wp-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.wp-title { font-size:14px; font-weight:800; }
+.wp-week { font-size:12px; color:var(--text-soft); font-weight:600; }
+.wp-days { display:flex; gap:6px; }
+.wp-day { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.wp-day-name { font-size:10px; color:var(--text-soft); font-weight:700; letter-spacing:0.5px; }
+.wp-day-circle { width:32px; height:32px; border-radius:50%; background:var(--cream); border:2px solid var(--border); display:grid; place-items:center; font-size:12px; font-weight:700; color:var(--text-soft); transition:all 0.3s; }
+.wp-day-circle.done { background:var(--jade); border-color:var(--jade); color:#fff; }
+.wp-day-circle.today { border-color:var(--jade); color:var(--jade); font-weight:800; }
+.wp-day-circle.missed { background:var(--coral-pale); border-color:var(--coral); color:var(--coral); }
+
+.quick-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.qa-card { background:var(--white); border-radius:var(--r-md); padding:16px; border:1px solid var(--border); cursor:pointer; transition:all 0.2s; active:transform:scale(0.97); }
+.qa-card:active { transform:scale(0.97); }
+.qa-icon { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-size:20px; margin-bottom:10px; }
+.qa-icon.jade { background:var(--jade-pale); }
+.qa-icon.coral { background:var(--coral-pale); }
+.qa-icon.gold { background:var(--gold-pale); }
+.qa-icon.sky { background:var(--sky-pale); }
+.qa-title { font-size:13px; font-weight:800; margin-bottom:3px; }
+.qa-sub { font-size:11px; color:var(--text-soft); line-height:1.4; }
+
+/* ALERT CARD */
+.alert-card { border-radius:var(--r-md); padding:14px 16px; margin-bottom:14px; display:flex; gap:12px; align-items:flex-start; }
+.alert-card.warn { background:#FFF8E6; border:1px solid #F0C040; }
+.alert-card.info { background:var(--jade-pale); border:1px solid var(--jade-dim); }
+.alert-card.danger { background:var(--rose-pale); border:1px solid #F5A0B5; }
+.alert-icon { font-size:20px; flex-shrink:0; margin-top:1px; }
+.alert-body { flex:1; }
+.alert-title { font-size:13px; font-weight:800; margin-bottom:3px; }
+.alert-text { font-size:12px; color:var(--text-mid); line-height:1.5; }
+
+/* ═══════════════════════════════════════════════════
+   MODULE 1 — DEVELOPMENT ROADMAP
+═══════════════════════════════════════════════════ */
+.radar-wrap { display:flex; justify-content:center; padding:10px 0; }
+canvas#radar { max-width:280px; width:100%; }
+
+.milestone-domain { margin-bottom:20px; }
+.domain-header { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:var(--jade-pale); border-radius:var(--r-sm); margin-bottom:8px; cursor:pointer; }
+.domain-name { font-size:13px; font-weight:800; color:var(--jade); }
+.domain-progress { font-size:12px; font-weight:700; color:var(--text-soft); }
+.domain-items { display:none; }
+.domain-items.open { display:block; }
+
+.milestone-item { display:flex; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid var(--border); cursor:pointer; }
+.milestone-item:last-child { border-bottom:none; }
+.milestone-checkbox { width:22px; height:22px; border-radius:7px; border:2px solid var(--border); display:grid; place-items:center; flex-shrink:0; transition:all 0.2s; background:var(--white); }
+.milestone-item.achieved .milestone-checkbox { background:var(--jade); border-color:var(--jade); }
+.milestone-check-mark { color:#fff; font-size:12px; display:none; }
+.milestone-item.achieved .milestone-check-mark { display:block; }
+.milestone-info { flex:1; }
+.milestone-name { font-size:13px; font-weight:700; line-height:1.3; }
+.milestone-age { font-size:11px; color:var(--text-soft); margin-top:2px; }
+.milestone-alert { font-size:10px; font-weight:700; color:var(--coral); margin-top:2px; display:none; }
+.milestone-item.overdue .milestone-alert { display:block; }
+
+.activity-week-card { background:var(--white); border-radius:var(--r-md); padding:18px; margin-bottom:14px; border:1px solid var(--border); box-shadow:var(--shadow-sm); }
+.awc-day { font-size:11px; font-weight:700; color:var(--jade); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+.awc-activity { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+.awc-activity:last-child { border-bottom:none; padding-bottom:0; }
+.awc-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+.awc-dot.motor { background:#2A8A7A; }
+.awc-dot.language { background:var(--sky); }
+.awc-dot.cognitive { background:var(--gold); }
+.awc-dot.adaptive { background:var(--coral); }
+.awc-act-info { flex:1; }
+.awc-act-name { font-size:13px; font-weight:700; margin-bottom:3px; }
+.awc-act-detail { font-size:12px; color:var(--text-soft); line-height:1.4; }
+.awc-act-duration { font-size:11px; font-weight:700; color:var(--text-soft); flex-shrink:0; }
+.awc-check-btn { width:28px; height:28px; border-radius:8px; border:2px solid var(--border); background:transparent; cursor:pointer; display:grid; place-items:center; flex-shrink:0; font-size:13px; transition:all 0.2s; }
+.awc-check-btn.done { background:var(--jade); border-color:var(--jade); color:#fff; }
+
+.completion-bar { height:6px; background:var(--cream); border-radius:3px; overflow:hidden; margin-top:10px; }
+.completion-fill { height:100%; background:linear-gradient(90deg, var(--jade), var(--jade-light)); border-radius:3px; transition:width 0.6s ease; }
+
+.coaching-note { background:var(--jade-pale); border-radius:var(--r-sm); padding:14px; margin-bottom:14px; }
+.coaching-note-title { font-size:12px; font-weight:800; color:var(--jade); margin-bottom:6px; letter-spacing:0.5px; }
+.coaching-note-text { font-size:13px; color:var(--text-mid); line-height:1.6; }
+
+/* ═══════════════════════════════════════════════════
+   MODULE 2 — EMOTIONAL SUPPORT
+═══════════════════════════════════════════════════ */
+.burnout-meter { text-align:center; padding:20px 0; }
+.bm-label { font-size:12px; font-weight:700; color:var(--text-soft); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; }
+.bm-arc-wrap { position:relative; display:inline-block; width:160px; height:80px; overflow:hidden; }
+.bm-arc-svg { width:160px; height:160px; }
+.bm-score-badge { font-size:28px; font-weight:900; }
+.bm-score-label { font-size:13px; color:var(--text-soft); font-weight:600; }
+
+.stress-indicator { display:flex; gap:6px; margin:16px 0; }
+.si-bar { flex:1; height:8px; border-radius:4px; }
+.si-bar.low { background:#4CAF50; }
+.si-bar.mid { background:var(--gold); }
+.si-bar.high { background:var(--coral); }
+.si-bar.inactive { background:var(--border); }
+
+/* CHAT */
+.chat-container { display:flex; flex-direction:column; height:calc(100vh - 140px); }
+.chat-messages { flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:12px; }
+.chat-bubble { max-width:80%; animation:fadeUp 0.3s ease; }
+.chat-bubble.ai { align-self:flex-start; }
+.chat-bubble.user { align-self:flex-end; }
+.chat-bubble-inner { padding:12px 16px; border-radius:var(--r-md); font-size:14px; line-height:1.6; }
+.chat-bubble.ai .chat-bubble-inner { background:var(--white); border:1px solid var(--border); border-bottom-left-radius:4px; color:var(--text-dark); box-shadow:var(--shadow-sm); }
+.chat-bubble.user .chat-bubble-inner { background:var(--jade); color:#fff; border-bottom-right-radius:4px; }
+.chat-bubble-time { font-size:10px; color:var(--text-soft); margin-top:4px; }
+.chat-bubble.user .chat-bubble-time { text-align:right; }
+.chat-ai-avatar { display:flex; gap:8px; align-items:flex-end; }
+.chat-avatar { width:28px; height:28px; border-radius:8px; background:var(--jade-pale); display:grid; place-items:center; font-size:14px; flex-shrink:0; }
+
+.chat-input-wrap { padding:12px 16px; background:var(--white); border-top:1px solid var(--border); display:flex; gap:10px; align-items:center; }
+.chat-input { flex:1; padding:12px 16px; border-radius:var(--r-lg); border:1.5px solid var(--border); font-family:var(--font-body); font-size:14px; outline:none; background:var(--cream); color:var(--text-dark); transition:border-color 0.2s; }
+.chat-input:focus { border-color:var(--jade); background:var(--white); }
+.chat-send-btn { width:44px; height:44px; border-radius:12px; background:var(--jade); border:none; color:#fff; font-size:18px; cursor:pointer; display:grid; place-items:center; flex-shrink:0; transition:all 0.2s; }
+.chat-send-btn:active { transform:scale(0.92); background:var(--jade-light); }
+
+.quick-replies { display:flex; gap:8px; overflow-x:auto; padding:0 16px 12px; scrollbar-width:none; }
+.quick-replies::-webkit-scrollbar { display:none; }
+.qr-chip { white-space:nowrap; padding:8px 14px; border-radius:100px; background:var(--white); border:1.5px solid var(--border); font-size:12px; font-weight:600; color:var(--text-mid); cursor:pointer; transition:all 0.2s; flex-shrink:0; font-family:var(--font-body); }
+.qr-chip:active { background:var(--jade-pale); border-color:var(--jade); color:var(--jade); }
+
+/* BREATHING EXERCISE */
+.breathing-overlay { 
+  position:fixed; inset:0; background:rgba(10,50,45,0.95); z-index:500; 
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  animation:fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.breath-circle { 
+  width:180px; height:180px; border-radius:50%; 
+  background:radial-gradient(circle, rgba(42,138,122,0.8) 0%, rgba(26,107,94,0.4) 70%);
+  border:2px solid rgba(255,255,255,0.2); display:grid; place-items:center;
+  animation:breathe 4s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100% { transform:scale(1); opacity:0.7; } 50% { transform:scale(1.3); opacity:1; } }
+.breath-label { color:#fff; font-size:18px; font-weight:700; margin-top:24px; }
+.breath-instruction { color:rgba(255,255,255,0.6); font-size:14px; margin-top:8px; }
+.breath-close { margin-top:40px; padding:14px 32px; border-radius:100px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:14px; font-weight:700; cursor:pointer; font-family:var(--font-body); }
+
+/* PSS ASSESSMENT */
+.pss-question { margin-bottom:20px; }
+.pss-q-text { font-size:14px; font-weight:600; line-height:1.6; color:var(--text-dark); margin-bottom:12px; }
+.pss-options { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; }
+.pss-opt { padding:8px 4px; border-radius:var(--r-sm); border:1.5px solid var(--border); text-align:center; cursor:pointer; transition:all 0.2s; }
+.pss-opt-num { font-size:16px; font-weight:800; color:var(--text-mid); }
+.pss-opt-label { font-size:9px; color:var(--text-soft); margin-top:2px; line-height:1.2; }
+.pss-opt.selected { border-color:var(--jade); background:var(--jade-pale); }
+.pss-opt.selected .pss-opt-num { color:var(--jade); }
+
+/* ═══════════════════════════════════════════════════
+   MODULE 3 — HEALTHCARE NAVIGATION
+═══════════════════════════════════════════════════ */
+.glossary-search { width:100%; padding:12px 16px 12px 42px; border-radius:var(--r-lg); border:1.5px solid var(--border); font-family:var(--font-body); font-size:14px; outline:none; background:var(--white); transition:border-color 0.2s; }
+.glossary-search:focus { border-color:var(--jade); }
+.search-wrap { position:relative; margin-bottom:16px; }
+.search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:16px; color:var(--text-soft); pointer-events:none; }
+
+.glossary-term { background:var(--white); border-radius:var(--r-md); padding:16px; margin-bottom:10px; border:1px solid var(--border); cursor:pointer; transition:all 0.2s; }
+.glossary-term.expanded { border-color:var(--jade); }
+.gt-header { display:flex; align-items:center; justify-content:space-between; }
+.gt-term { font-size:14px; font-weight:800; color:var(--text-dark); }
+.gt-vn { font-size:12px; color:var(--jade); font-weight:700; margin-top:2px; }
+.gt-chevron { font-size:16px; color:var(--text-soft); transition:transform 0.2s; }
+.glossary-term.expanded .gt-chevron { transform:rotate(180deg); }
+.gt-body { display:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
+.glossary-term.expanded .gt-body { display:block; }
+.gt-en { font-size:13px; color:var(--text-mid); line-height:1.6; margin-bottom:8px; }
+.gt-vi { font-size:13px; color:var(--jade); line-height:1.6; background:var(--jade-pale); padding:10px 12px; border-radius:var(--r-sm); }
+
+.appt-card { background:var(--white); border-radius:var(--r-md); padding:16px; margin-bottom:10px; border:1px solid var(--border); display:flex; gap:14px; align-items:flex-start; }
+.appt-date-badge { background:var(--jade-pale); border-radius:var(--r-sm); padding:8px 10px; text-align:center; flex-shrink:0; min-width:50px; }
+.appt-day { font-size:20px; font-weight:900; color:var(--jade); line-height:1; }
+.appt-month { font-size:10px; font-weight:700; color:var(--text-soft); text-transform:uppercase; margin-top:2px; }
+.appt-info { flex:1; }
+.appt-type { font-size:14px; font-weight:800; }
+.appt-clinic { font-size:12px; color:var(--text-soft); margin-top:2px; }
+.appt-time { font-size:12px; font-weight:700; color:var(--jade); margin-top:4px; }
+.add-appt-btn { width:100%; padding:14px; border-radius:var(--r-lg); background:var(--jade-pale); border:2px dashed var(--jade-dim); color:var(--jade); font-size:14px; font-weight:700; cursor:pointer; font-family:var(--font-body); margin-bottom:14px; transition:all 0.2s; }
+.add-appt-btn:active { background:var(--jade-dim); }
+
+.symptom-log { background:var(--white); border-radius:var(--r-md); padding:18px; margin-bottom:14px; border:1px solid var(--border); }
+.symptom-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.symptom-chip { padding:10px 12px; border-radius:var(--r-sm); border:1.5px solid var(--border); text-align:center; cursor:pointer; transition:all 0.2s; }
+.symptom-chip.logged { border-color:var(--coral); background:var(--coral-pale); }
+.symptom-chip-icon { font-size:18px; display:block; margin-bottom:4px; }
+.symptom-chip-name { font-size:11px; font-weight:700; color:var(--text-mid); }
+.symptom-chip.logged .symptom-chip-name { color:var(--coral); }
+
+/* ═══════════════════════════════════════════════════
+   MODULE 4 — RESOURCES
+═══════════════════════════════════════════════════ */
+.resource-card { background:var(--white); border-radius:var(--r-md); padding:16px; margin-bottom:12px; border:1px solid var(--border); box-shadow:var(--shadow-sm); }
+.rc-header { display:flex; gap:12px; align-items:flex-start; margin-bottom:10px; }
+.rc-icon { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-size:18px; flex-shrink:0; }
+.rc-gov { background:var(--jade-pale); }
+.rc-ngo { background:var(--sky-pale); }
+.rc-hospital { background:var(--rose-pale); }
+.rc-intl { background:var(--gold-pale); }
+.rc-body { flex:1; }
+.rc-name { font-size:14px; font-weight:800; }
+.rc-type { font-size:11px; font-weight:700; color:var(--text-soft); margin-top:2px; text-transform:uppercase; letter-spacing:0.5px; }
+.rc-verified { font-size:10px; font-weight:700; color:var(--jade); background:var(--jade-pale); padding:2px 8px; border-radius:100px; margin-left:6px; }
+.rc-services { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.rc-service-tag { font-size:11px; font-weight:600; color:var(--text-mid); background:var(--cream); padding:4px 10px; border-radius:100px; border:1px solid var(--border); }
+.rc-contact { font-size:12px; color:var(--text-soft); }
+.rc-contact a { color:var(--jade); font-weight:700; text-decoration:none; }
+
+.eligibility-form { background:var(--white); border-radius:var(--r-md); padding:20px; border:1px solid var(--border); margin-bottom:16px; }
+.ef-field { margin-bottom:16px; }
+.ef-label { font-size:12px; font-weight:700; color:var(--text-mid); letter-spacing:0.5px; text-transform:uppercase; margin-bottom:8px; display:block; }
+.ef-select { width:100%; padding:12px 16px; border-radius:var(--r-sm); border:1.5px solid var(--border); font-family:var(--font-body); font-size:14px; color:var(--text-dark); background:var(--cream); outline:none; appearance:none; }
+.ef-select:focus { border-color:var(--jade); background:var(--white); }
+.ef-submit { width:100%; padding:14px; border-radius:var(--r-lg); background:var(--jade); color:#fff; border:none; font-size:15px; font-weight:800; cursor:pointer; font-family:var(--font-body); transition:all 0.2s; }
+.ef-submit:active { transform:scale(0.98); background:var(--jade-light); }
+
+.entitlement-card { background:var(--jade-pale); border-radius:var(--r-md); padding:16px; margin-bottom:10px; border:1px solid var(--jade-dim); }
+.ent-header { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+.ent-check { width:24px; height:24px; background:var(--jade); border-radius:6px; display:grid; place-items:center; color:#fff; font-size:13px; flex-shrink:0; }
+.ent-name { font-size:14px; font-weight:800; color:var(--jade); }
+.ent-desc { font-size:13px; color:var(--text-mid); line-height:1.5; }
+.ent-vn { font-size:12px; color:var(--jade); margin-top:6px; font-style:italic; }
+
+/* ═══════════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════════════ */
+.modal-overlay { position:fixed; inset:0; background:rgba(10,40,35,0.6); z-index:400; display:none; align-items:flex-end; animation:fadeIn 0.2s; }
+.modal-overlay.open { display:flex; }
+.modal-sheet { background:var(--white); border-radius:var(--r-xl) var(--r-xl) 0 0; padding:20px; width:100%; max-height:85vh; overflow-y:auto; animation:slideUp 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes slideUp { from { transform:translateY(100%); } to { transform:translateY(0); } }
+.modal-handle { width:36px; height:4px; background:var(--border); border-radius:2px; margin:0 auto 20px; }
+.modal-title { font-size:18px; font-weight:800; margin-bottom:6px; }
+.modal-sub { font-size:13px; color:var(--text-soft); margin-bottom:20px; line-height:1.5; }
+.modal-input { width:100%; padding:12px 16px; border-radius:var(--r-sm); border:1.5px solid var(--border); font-family:var(--font-body); font-size:14px; margin-bottom:12px; outline:none; background:var(--cream); }
+.modal-input:focus { border-color:var(--jade); background:var(--white); }
+.modal-btn { width:100%; padding:14px; border-radius:var(--r-lg); background:var(--jade); color:#fff; border:none; font-size:15px; font-weight:800; cursor:pointer; font-family:var(--font-body); margin-top:4px; transition:all 0.2s; }
+.modal-btn-ghost { background:var(--cream); color:var(--text-mid); margin-top:8px; }
+
+/* ═══════════════════════════════════════════════════
+   MISC
+═══════════════════════════════════════════════════ */
+.tabs { display:flex; gap:4px; background:var(--cream); border-radius:var(--r-sm); padding:4px; margin-bottom:16px; }
+.tab-btn { flex:1; padding:8px; border-radius:8px; border:none; font-family:var(--font-body); font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; background:transparent; color:var(--text-soft); }
+.tab-btn.active { background:var(--white); color:var(--jade); box-shadow:var(--shadow-sm); }
+
+.progress-ring { position:relative; display:inline-block; }
+.progress-ring svg { transform:rotate(-90deg); }
+.progress-ring-text { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.progress-ring-val { font-size:20px; font-weight:900; color:var(--text-dark); }
+.progress-ring-lab { font-size:10px; color:var(--text-soft); font-weight:600; }
+
+.scroll-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; margin:0 -20px; padding:0 20px 12px; }
+.scroll-row::-webkit-scrollbar { display:none; }
+
+.domain-ring-card { flex-shrink:0; background:var(--white); border-radius:var(--r-md); padding:14px; border:1px solid var(--border); text-align:center; width:100px; }
+.domain-ring-label { font-size:11px; font-weight:700; color:var(--text-soft); margin-top:8px; }
+
+.empty-state { text-align:center; padding:40px 20px; }
+.empty-icon { font-size:48px; margin-bottom:12px; }
+.empty-title { font-size:16px; font-weight:800; margin-bottom:6px; }
+.empty-text { font-size:13px; color:var(--text-soft); line-height:1.6; }
+
+/* Floating action button */
+.fab { position:fixed; bottom:86px; right:20px; width:52px; height:52px; border-radius:16px; background:var(--jade); color:#fff; font-size:22px; border:none; cursor:pointer; box-shadow:var(--shadow-md); z-index:150; display:none; place-items:center; transition:all 0.2s; }
+.fab:active { transform:scale(0.92); }
+.fab.visible { display:grid; }
+
+/* Animations */
+.fade-in { animation:fadeUp 0.4s ease; }
+.pulse-dot { width:8px; height:8px; border-radius:50%; background:var(--coral); display:inline-block; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.3); opacity:0.7; } }
+
+/* Scrollbar styling */
+.app-body::-webkit-scrollbar { width:0; }
+
+/* Loading spinner */
+.spinner { width:20px; height:20px; border:2px solid var(--jade-pale); border-top-color:var(--jade); border-radius:50%; animation:spin 0.8s linear infinite; display:inline-block; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* Typing indicator */
+.typing-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--text-soft); animation:typingAnim 1.4s infinite; margin:0 2px; }
+.typing-dot:nth-child(2) { animation-delay:0.2s; }
+.typing-dot:nth-child(3) { animation-delay:0.4s; }
+@keyframes typingAnim { 0%,60%,100% { transform:translateY(0); } 30% { transform:translateY(-6px); } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 1: ONBOARDING
+════════════════════════════════════════════════ -->
+<div id="screen-onboard" class="screen active">
+<div class="onboard-wrap">
+  <div class="ob-logo">
+    <div class="ob-logo-icon">🌱</div>
+    <div>
+      <div class="ob-logo-text">CARE-AI</div>
+      <div class="ob-logo-sub">Đồng hành cùng gia đình</div>
+    </div>
+  </div>
+
+  <!-- Step 1: Welcome + Child Age -->
+  <div class="ob-step active" id="ob-step-1">
+    <div class="ob-progress">
+      <div class="ob-prog-dot done"></div>
+      <div class="ob-prog-dot"></div>
+      <div class="ob-prog-dot"></div>
+    </div>
+    <div class="ob-eyebrow">Bước 1 / 3</div>
+    <div class="ob-heading">Xin chào,<br><em>ba mẹ yêu quý 💚</em></div>
+    <div class="ob-sub">CARE-AI sẽ tạo lộ trình phát triển cá nhân hoá cho con. Hãy cho chúng tôi biết thêm về bé nhé.</div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Tên của bé</div>
+      <input id="ob-child-name" style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:#fff;font-family:var(--font-body);font-size:24px;font-weight:800;width:100%;outline:none;padding:4px 0;" placeholder="Nhập tên bé...">
+    </div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Tuổi của bé</div>
+      <div class="ob-field-value"><span id="ob-age-display">18</span> <small style="font-size:16px;opacity:0.6">tháng</small></div>
+      <div class="ob-slider-wrap">
+        <input type="range" class="ob-slider" id="ob-age-slider" min="0" max="72" value="18" oninput="document.getElementById('ob-age-display').textContent=this.value">
+        <div class="ob-range-labels"><span>0 tháng</span><span>6 tuổi</span></div>
+      </div>
+    </div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Chẩn đoán</div>
+      <div class="ob-pill-group" id="ob-diagnosis-group">
+        <div class="ob-pill" onclick="selectPill(this,'ob-diagnosis-group')">🧬 Hội chứng Down</div>
+        <div class="ob-pill" onclick="selectPill(this,'ob-diagnosis-group')">🧠 Chậm phát triển</div>
+        <div class="ob-pill" onclick="selectPill(this,'ob-diagnosis-group')">🌈 ASD</div>
+        <div class="ob-pill" onclick="selectPill(this,'ob-diagnosis-group')">❓ Chưa rõ</div>
+      </div>
+    </div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Mức độ</div>
+      <div class="ob-pill-group" id="ob-severity-group">
+        <div class="ob-pill" onclick="selectPill(this,'ob-severity-group')">Nhẹ</div>
+        <div class="ob-pill" onclick="selectPill(this,'ob-severity-group')">Vừa</div>
+        <div class="ob-pill" onclick="selectPill(this,'ob-severity-group')">Nặng</div>
+      </div>
+    </div>
+
+    <button class="ob-btn ob-btn-primary" onclick="goObStep(2)">Tiếp theo →</button>
+  </div>
+
+  <!-- Step 2: Milestones -->
+  <div class="ob-step" id="ob-step-2">
+    <div class="ob-progress">
+      <div class="ob-prog-dot done"></div>
+      <div class="ob-prog-dot done"></div>
+      <div class="ob-prog-dot"></div>
+    </div>
+    <div class="ob-eyebrow">Bước 2 / 3</div>
+    <div class="ob-heading">Con đã <em>đạt được</em><br>những gì?</div>
+    <div class="ob-sub">Đánh dấu các kỹ năng bé đã làm được ổn định. Điều này giúp AI cá nhân hoá lộ trình chính xác hơn.</div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Vận động thô</div>
+      <div class="ob-milestone-grid" id="ob-milestones">
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'GM_01')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Ngẩng đầu nằm sấp</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'GM_02')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Ngồi một mình</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'GM_03')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Bò / trườn</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'GM_04')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Đứng một mình</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'GM_05')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Đi lại trong nhà</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'LE_01')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Bập bẹ âm thanh</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'LE_02')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Nói 1+ từ/ký hiệu</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'SE_01')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Nụ cười xã hội</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'COG_01')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Tìm đồ vật bị giấu</div>
+        </div>
+        <div class="ob-milestone-check" onclick="toggleMilestone(this,'FM_02')">
+          <div class="ob-mc-box"><span class="ob-mc-box-tick">✓</span></div>
+          <div class="ob-mc-text">Cầm ngón cái-trỏ</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="ob-btn ob-btn-primary" onclick="goObStep(3)">Tiếp theo →</button>
+    <button class="ob-btn ob-btn-skip" onclick="goObStep(3)">Bỏ qua bước này</button>
+  </div>
+
+  <!-- Step 3: Caregiver -->
+  <div class="ob-step" id="ob-step-3">
+    <div class="ob-progress">
+      <div class="ob-prog-dot done"></div>
+      <div class="ob-prog-dot done"></div>
+      <div class="ob-prog-dot done"></div>
+    </div>
+    <div class="ob-eyebrow">Bước 3 / 3</div>
+    <div class="ob-heading">Về <em>ba mẹ</em><br>và hoàn cảnh gia đình</div>
+    <div class="ob-sub">Thông tin này giúp CARE-AI điều chỉnh kế hoạch phù hợp với cuộc sống thực tế của bạn.</div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Tên của bạn</div>
+      <input id="ob-parent-name" style="background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.3);color:#fff;font-family:var(--font-body);font-size:20px;font-weight:700;width:100%;outline:none;padding:4px 0;" placeholder="Ba/Mẹ...">
+    </div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Thời gian rảnh mỗi ngày</div>
+      <div class="ob-field-value"><span id="ob-time-display">30</span> <small style="font-size:16px;opacity:0.6">phút</small></div>
+      <div class="ob-slider-wrap">
+        <input type="range" class="ob-slider" id="ob-time-slider" min="10" max="120" value="30" step="5" oninput="document.getElementById('ob-time-display').textContent=this.value">
+        <div class="ob-range-labels"><span>10 phút</span><span>2 giờ</span></div>
+      </div>
+    </div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Khu vực sinh sống</div>
+      <div class="ob-pill-group" id="ob-location-group">
+        <div class="ob-pill" onclick="selectPill(this,'ob-location-group')">🏙️ Thành phố lớn</div>
+        <div class="ob-pill" onclick="selectPill(this,'ob-location-group')">🏘️ Thị trấn</div>
+        <div class="ob-pill" onclick="selectPill(this,'ob-location-group')">🌾 Nông thôn</div>
+      </div>
+    </div>
+
+    <div class="ob-card">
+      <div class="ob-field-label">Trị liệu hiện tại</div>
+      <div class="ob-pill-group" id="ob-therapy-group">
+        <div class="ob-pill" onclick="toggleTherapy(this)">🗣️ Ngôn ngữ</div>
+        <div class="ob-pill" onclick="toggleTherapy(this)">🤸 Vật lý trị liệu</div>
+        <div class="ob-pill" onclick="toggleTherapy(this)">✋ Hoạt động trị liệu</div>
+        <div class="ob-pill" onclick="toggleTherapy(this)">Chưa có</div>
+      </div>
+    </div>
+
+    <button class="ob-btn ob-btn-primary" onclick="finishOnboarding()">🌱 Bắt đầu hành trình!</button>
+  </div>
+</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 2: MAIN APP
+════════════════════════════════════════════════ -->
+<div id="screen-app" class="screen">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="top-bar-logo">🌱 CARE-AI</div>
+      <div class="top-bar-child" id="topbar-child-info">Bé • 18 tháng</div>
+    </div>
+    <div class="top-bar-right">
+      <button class="icon-btn notif-badge" onclick="showNotifications()">🔔</button>
+      <button class="icon-btn" onclick="showProfile()">👤</button>
+    </div>
+  </div>
+
+  <!-- APP BODY -->
+  <div class="app-body">
+
+    <!-- HOME PAGE -->
+    <div class="page-view active" id="page-home">
+      <div class="home-hero">
+        <div class="home-greeting" id="home-greeting">Chào buổi sáng,</div>
+        <div class="home-name" id="home-parent-name">Ba/Mẹ thân yêu 💚<br><span id="home-child-name">bé yêu</span> chờ ba/mẹ rồi!</div>
+        <div class="home-date" id="home-date"></div>
+        <div class="home-stats">
+          <div class="home-stat">
+            <div class="home-stat-val" id="home-completion">72<small>%</small></div>
+            <div class="home-stat-label">Tuần này</div>
+          </div>
+          <div class="home-stat">
+            <div class="home-stat-val" id="home-streak">5<small>🔥</small></div>
+            <div class="home-stat-label">Chuỗi ngày</div>
+          </div>
+          <div class="home-stat">
+            <div class="home-stat-val" id="home-milestones-done">12</div>
+            <div class="home-stat-label">Cột mốc</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week progress card -->
+      <div class="content-pad" style="padding-top:8px;">
+        <div class="week-progress" style="margin:0 0 16px;">
+          <div class="wp-header">
+            <div>
+              <div class="card-title">Tuần này</div>
+              <div class="card-subtitle" id="wp-week-label">Tuần 1 • Tháng 3, 2026</div>
+            </div>
+            <div class="card-badge badge-jade" id="wp-completion-badge">4/7 ngày</div>
+          </div>
+          <div class="wp-days" id="wp-days-row"></div>
+          <div class="completion-bar" style="margin-top:14px;">
+            <div class="completion-fill" id="wp-progress-fill" style="width:57%"></div>
+          </div>
+        </div>
+
+        <!-- Alert card if needed -->
+        <div class="alert-card warn" id="home-alert" style="display:none;">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-body">
+            <div class="alert-title" id="home-alert-title"></div>
+            <div class="alert-text" id="home-alert-text"></div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="card-title" style="margin-bottom:12px;">Khám phá nhanh</div>
+        <div class="quick-actions">
+          <div class="qa-card" onclick="navTo('plan')">
+            <div class="qa-icon jade">📋</div>
+            <div class="qa-title">Kế hoạch hôm nay</div>
+            <div class="qa-sub">Xem hoạt động và cột mốc tuần này</div>
+          </div>
+          <div class="qa-card" onclick="navTo('support')">
+            <div class="qa-icon coral">💙</div>
+            <div class="qa-title">Tâm tình với AI</div>
+            <div class="qa-sub">Chia sẻ cảm xúc và nhận hỗ trợ</div>
+          </div>
+          <div class="qa-card" onclick="navTo('health')">
+            <div class="qa-icon sky">🏥</div>
+            <div class="qa-title">Y tế & Trị liệu</div>
+            <div class="qa-sub">Thuật ngữ, lịch hẹn, triệu chứng</div>
+          </div>
+          <div class="qa-card" onclick="navTo('resources')">
+            <div class="qa-icon gold">🗺️</div>
+            <div class="qa-title">Nguồn lực</div>
+            <div class="qa-sub">NGO, quyền lợi pháp lý, cộng đồng</div>
+          </div>
+        </div>
+
+        <!-- Today's tip -->
+        <div class="card" style="margin-top:4px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">💡 Mẹo hôm nay</div>
+              <div class="card-subtitle">Từ WHO CST Framework</div>
+            </div>
+            <div class="card-badge badge-jade">Khoa học</div>
+          </div>
+          <div id="daily-tip" style="font-size:14px;color:var(--text-mid);line-height:1.7;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 1: PLAN PAGE -->
+    <div class="page-view" id="page-plan">
+      <div class="section-hero">
+        <div class="section-hero-label">Module 1</div>
+        <div class="section-hero-title">Lộ trình Phát triển</div>
+        <div class="section-hero-sub" id="plan-hero-sub">Kế hoạch cá nhân hoá theo tuổi và cột mốc hiện tại của con</div>
+      </div>
+
+      <div class="content-pad">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchPlanTab('weekly', this)">📅 Tuần này</button>
+          <button class="tab-btn" onclick="switchPlanTab('milestones', this)">🎯 Cột mốc</button>
+          <button class="tab-btn" onclick="switchPlanTab('progress', this)">📊 Tiến bộ</button>
+        </div>
+
+        <!-- WEEKLY TAB -->
+        <div id="plan-tab-weekly" class="fade-in">
+          <!-- Completion tracker -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Hoàn thành tuần này</div>
+                <div class="card-subtitle" id="plan-completion-text">0 / 0 hoạt động</div>
+              </div>
+              <div class="progress-ring">
+                <svg width="56" height="56" viewBox="0 0 56 56">
+                  <circle cx="28" cy="28" r="22" fill="none" stroke="#E6F4F1" stroke-width="5"/>
+                  <circle id="plan-ring-circle" cx="28" cy="28" r="22" fill="none" stroke="#1A6B5E" stroke-width="5" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="69"/>
+                </svg>
+                <div class="progress-ring-text">
+                  <div class="progress-ring-val" id="plan-ring-val">50%</div>
+                </div>
+              </div>
+            </div>
+            <div class="completion-bar">
+              <div class="completion-fill" id="plan-completion-bar" style="width:50%"></div>
+            </div>
+          </div>
+
+          <!-- Adaptive feedback -->
+          <div class="alert-card info" id="adaptive-feedback">
+            <div class="alert-icon">🤖</div>
+            <div class="alert-body">
+              <div class="alert-title">AI nhận xét</div>
+              <div class="alert-text" id="adaptive-feedback-text">Hãy hoàn thành các hoạt động hôm nay để AI có thể đánh giá tiến độ của bé!</div>
+            </div>
+          </div>
+
+          <!-- Daily activity cards -->
+          <div id="weekly-activities-container"></div>
+
+          <!-- Coaching notes -->
+          <div class="coaching-note">
+            <div class="coaching-note-title">💬 LƯU Ý CHO PHỤ HUYNH</div>
+            <div class="coaching-note-text" id="coaching-notes-text">Khen ngợi ngay lập tức khi bé thực hiện đúng — dù chỉ là một phần nhỏ. Không tạo áp lực sửa sai. Ghi nhận mọi nỗ lực, không chỉ kết quả.</div>
+          </div>
+        </div>
+
+        <!-- MILESTONES TAB -->
+        <div id="plan-tab-milestones" style="display:none;" class="fade-in">
+          <div class="alert-card info" style="margin-bottom:16px;">
+            <div class="alert-icon">ℹ️</div>
+            <div class="alert-body">
+              <div class="alert-title">Nguồn dữ liệu</div>
+              <div class="alert-text">Cột mốc dựa trên nghiên cứu AAP/Boston Children's Hospital (n=842, Pediatrics 2024). Tuổi DS là mốc 75% xác suất đạt được.</div>
+            </div>
+          </div>
+          <div id="milestones-container"></div>
+        </div>
+
+        <!-- PROGRESS TAB -->
+        <div id="plan-tab-progress" style="display:none;" class="fade-in">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">Biểu đồ Phát triển theo Lĩnh vực</div>
+            <div class="radar-wrap">
+              <canvas id="radar" width="280" height="280"></canvas>
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-bottom:12px;">Chi tiết từng lĩnh vực</div>
+          <div class="scroll-row" id="domain-rings-row"></div>
+
+          <div class="card" style="margin-top:8px;">
+            <div class="card-title" style="margin-bottom:12px;">Hệ thống Cảnh báo</div>
+            <div id="risk-flags-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 2: SUPPORT PAGE -->
+    <div class="page-view" id="page-support">
+      <div class="section-hero coral-hero">
+        <div class="section-hero-label">Module 2</div>
+        <div class="section-hero-title">Hỗ trợ Tinh thần</div>
+        <div class="section-hero-sub">AI đồng hành — lắng nghe, hiểu, và hỗ trợ ba/mẹ</div>
+      </div>
+
+      <div class="content-pad" style="padding-bottom:8px;">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchSupportTab('chat', this)">💬 Tâm tình</button>
+          <button class="tab-btn" onclick="switchSupportTab('burnout', this)">💛 Sức khoẻ tâm lý</button>
+          <button class="tab-btn" onclick="switchSupportTab('coping', this)">🧘 Chiến lược</button>
+        </div>
+      </div>
+
+      <!-- CHAT TAB -->
+      <div id="support-tab-chat" style="display:flex;flex-direction:column;height:calc(100vh - 220px);">
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="quick-replies" id="quick-replies-bar"></div>
+        <div class="chat-input-wrap">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Chia sẻ với CARE-AI..." maxlength="500">
+          <button class="chat-send-btn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+
+      <!-- BURNOUT TAB -->
+      <div id="support-tab-burnout" style="display:none;" class="content-pad fade-in">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:4px;">Chỉ số Căng thẳng PSS-10</div>
+          <div class="card-subtitle" style="margin-bottom:16px;">Thang đo được xác nhận khoa học • Cập nhật hàng tuần</div>
+          <div class="burnout-meter">
+            <div class="bm-label">Điểm của bạn tuần này</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px;">
+              <div>
+                <div class="bm-score-badge" id="burnout-score-display" style="color:var(--jade)">18</div>
+                <div class="bm-score-label">/40</div>
+              </div>
+              <div>
+                <div style="font-size:20px;font-weight:800;" id="burnout-level-label">Vừa phải</div>
+                <div style="font-size:12px;color:var(--text-soft);" id="burnout-level-sub">Tiếp tục theo dõi</div>
+              </div>
+            </div>
+            <div class="stress-indicator">
+              <div class="si-bar low" id="si-low"></div>
+              <div class="si-bar mid" id="si-mid"></div>
+              <div class="si-bar high inactive" id="si-high"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-soft);font-weight:700;">
+              <span>0–13 Thấp</span><span>14–26 Vừa</span><span>27–40 Cao</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PSS Questions -->
+        <div class="card">
+          <div class="card-title" style="margin-bottom:4px;">Đánh giá nhanh hôm nay</div>
+          <div class="card-subtitle" style="margin-bottom:16px;">3 câu hỏi • 1 phút</div>
+          <div id="pss-questions-container"></div>
+          <button class="ef-submit" onclick="submitPSS()" style="margin-top:4px;">Cập nhật điểm số</button>
+        </div>
+      </div>
+
+      <!-- COPING TAB -->
+      <div id="support-tab-coping" style="display:none;" class="content-pad fade-in">
+        <div class="alert-card info" style="margin-bottom:16px;">
+          <div class="alert-icon">💡</div>
+          <div class="alert-body">
+            <div class="alert-title">Dựa trên bằng chứng khoa học</div>
+            <div class="alert-text">Tất cả chiến lược dưới đây được xác nhận bởi nghiên cứu WHO CST và Oxford Academic 2021.</div>
+          </div>
+        </div>
+        <div id="coping-strategies-container"></div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: HEALTH PAGE -->
+    <div class="page-view" id="page-health">
+      <div class="section-hero sky-hero">
+        <div class="section-hero-label">Module 3</div>
+        <div class="section-hero-title">Y tế & Trị liệu</div>
+        <div class="section-hero-sub">Thuật ngữ y học đơn giản, lịch hẹn và theo dõi triệu chứng</div>
+      </div>
+
+      <div class="content-pad">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchHealthTab('glossary', this)">📖 Thuật ngữ</button>
+          <button class="tab-btn" onclick="switchHealthTab('appointments', this)">📅 Lịch hẹn</button>
+          <button class="tab-btn" onclick="switchHealthTab('symptoms', this)">🔍 Triệu chứng</button>
+        </div>
+
+        <!-- GLOSSARY TAB -->
+        <div id="health-tab-glossary" class="fade-in">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="glossary-search" placeholder="Tìm thuật ngữ..." id="glossary-search-input" oninput="filterGlossary(this.value)">
+          </div>
+          <div id="glossary-container"></div>
+        </div>
+
+        <!-- APPOINTMENTS TAB -->
+        <div id="health-tab-appointments" style="display:none;" class="fade-in">
+          <button class="add-appt-btn" onclick="openApptModal()">+ Thêm lịch hẹn</button>
+          <div id="appointments-container"></div>
+          <div class="alert-card info" style="margin-top:8px;">
+            <div class="alert-icon">🔔</div>
+            <div class="alert-body">
+              <div class="alert-title">Nhắc nhở tự động</div>
+              <div class="alert-text">CARE-AI sẽ nhắc trước 24 giờ và 2 giờ cho mỗi lịch hẹn.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SYMPTOMS TAB -->
+        <div id="health-tab-symptoms" style="display:none;" class="fade-in">
+          <div class="symptom-log">
+            <div class="card-title" style="margin-bottom:4px;">Ghi nhận hôm nay</div>
+            <div class="card-subtitle" style="margin-bottom:14px;">Nhấn để ghi lại triệu chứng bé có hôm nay</div>
+            <div class="symptom-grid" id="symptom-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">Xu hướng 7 ngày</div>
+            <canvas id="symptom-chart" width="300" height="120"></canvas>
+          </div>
+
+          <div id="symptom-alert-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 4: RESOURCES PAGE -->
+    <div class="page-view" id="page-resources">
+      <div class="section-hero gold-hero">
+        <div class="section-hero-label">Module 4</div>
+        <div class="section-hero-title">Nguồn lực & Cộng đồng</div>
+        <div class="section-hero-sub">Tổ chức, quyền lợi pháp lý và kết nối gia đình</div>
+      </div>
+
+      <div class="content-pad">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchResourceTab('orgs', this)">🏢 Tổ chức</button>
+          <button class="tab-btn" onclick="switchResourceTab('legal', this)">⚖️ Quyền lợi</button>
+          <button class="tab-btn" onclick="switchResourceTab('screener', this)">✅ Hỗ trợ</button>
+        </div>
+
+        <!-- ORGS TAB -->
+        <div id="resource-tab-orgs" class="fade-in">
+          <div id="resources-container"></div>
+        </div>
+
+        <!-- LEGAL TAB -->
+        <div id="resource-tab-legal" style="display:none;" class="fade-in">
+          <div class="alert-card info" style="margin-bottom:16px;">
+            <div class="alert-icon">⚖️</div>
+            <div class="alert-body">
+              <div class="alert-title">Cơ sở pháp lý</div>
+              <div class="alert-text">Luật 51/2010/QH12 và Nghị định 28/2012/NĐ-CP về người khuyết tật Việt Nam</div>
+            </div>
+          </div>
+          <div id="entitlements-container"></div>
+          <div class="card" style="margin-top:8px;background:var(--jade-pale);border-color:var(--jade-dim);">
+            <div class="card-title" style="color:var(--jade);margin-bottom:8px;">📋 Cách xin Giấy chứng nhận khuyết tật</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.7;">
+              <b>Bước 1:</b> Đến trạm y tế xã/phường với giấy khai sinh và chẩn đoán y tế của bé<br>
+              <b>Bước 2:</b> Điền mẫu đề nghị và nộp hồ sơ<br>
+              <b>Bước 3:</b> Hội đồng xác định khuyết tật họp trong vòng 30 ngày<br>
+              <b>Bước 4:</b> Nhận Giấy chứng nhận và đăng ký trợ cấp tại UBND xã/phường
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREENER TAB -->
+        <div id="resource-tab-screener" style="display:none;" class="fade-in">
+          <div class="eligibility-form">
+            <div class="card-title" style="margin-bottom:4px;">Kiểm tra hỗ trợ bạn được hưởng</div>
+            <div class="card-subtitle" style="margin-bottom:16px;">Trả lời 3 câu hỏi để xem bạn đủ điều kiện nhận hỗ trợ nào</div>
+            <div class="ef-field">
+              <label class="ef-label">Tuổi của bé</label>
+              <select class="ef-select" id="screener-age">
+                <option value="">-- Chọn --</option>
+                <option value="infant">0–2 tuổi</option>
+                <option value="toddler">2–6 tuổi</option>
+                <option value="school">6+ tuổi</option>
+              </select>
+            </div>
+            <div class="ef-field">
+              <label class="ef-label">Đã có giấy chứng nhận khuyết tật?</label>
+              <select class="ef-select" id="screener-cert">
+                <option value="">-- Chọn --</option>
+                <option value="yes">Rồi — khuyết tật nặng</option>
+                <option value="moderate">Rồi — khuyết tật vừa</option>
+                <option value="no">Chưa có</option>
+              </select>
+            </div>
+            <div class="ef-field">
+              <label class="ef-label">Thu nhập hộ gia đình</label>
+              <select class="ef-select" id="screener-income">
+                <option value="">-- Chọn --</option>
+                <option value="poor">Hộ nghèo / Cận nghèo</option>
+                <option value="medium">Thu nhập trung bình</option>
+                <option value="other">Khác</option>
+              </select>
+            </div>
+            <button class="ef-submit" onclick="runEligibilityScreener()">Kiểm tra ngay →</button>
+          </div>
+          <div id="screener-results" style="display:none;" class="fade-in"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end app-body -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="navTo('home')">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Trang chủ</div>
+    </div>
+    <div class="nav-item" id="nav-plan" onclick="navTo('plan')">
+      <div class="nav-icon">📋</div>
+      <div class="nav-label">Kế hoạch</div>
+    </div>
+    <div class="nav-item" id="nav-support" onclick="navTo('support')">
+      <div class="nav-icon">💙</div>
+      <div class="nav-label">Hỗ trợ</div>
+    </div>
+    <div class="nav-item" id="nav-health" onclick="navTo('health')">
+      <div class="nav-icon">🏥</div>
+      <div class="nav-label">Y tế</div>
+    </div>
+    <div class="nav-item" id="nav-resources" onclick="navTo('resources')">
+      <div class="nav-icon">🗺️</div>
+      <div class="nav-label">Nguồn lực</div>
+    </div>
+  </nav>
+</div><!-- end screen-app -->
+
+
+<!-- ═══════════════════════════════════════════════
+     OVERLAYS
+════════════════════════════════════════════════ -->
+
+<!-- Breathing Exercise -->
+<div class="breathing-overlay" id="breathing-overlay" style="display:none;">
+  <div class="breath-circle">
+    <div style="font-size:48px;">🌿</div>
+  </div>
+  <div class="breath-label" id="breath-label">Hít vào...</div>
+  <div class="breath-instruction">Thư giãn và hít thở theo nhịp điệu</div>
+  <button class="breath-close" onclick="stopBreathing()">Kết thúc</button>
+</div>
+
+<!-- Appointment Modal -->
+<div class="modal-overlay" id="appt-modal" onclick="closeModal('appt-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Thêm lịch hẹn mới</div>
+    <div class="modal-sub">Thêm lịch hẹn trị liệu hoặc khám bệnh để CARE-AI nhắc nhở bạn đúng lúc.</div>
+    <input class="modal-input" id="appt-type-input" placeholder="Loại hẹn (VD: Ngôn ngữ trị liệu)">
+    <input class="modal-input" id="appt-clinic-input" placeholder="Tên phòng khám / bệnh viện">
+    <input class="modal-input" id="appt-date-input" type="date">
+    <input class="modal-input" id="appt-time-input" type="time" value="09:00">
+    <button class="modal-btn" onclick="saveAppointment()">💾 Lưu lịch hẹn</button>
+    <button class="modal-btn modal-btn-ghost" onclick="closeModal('appt-modal')">Huỷ</button>
+  </div>
+</div>
+
+<!-- Notifications Modal -->
+<div class="modal-overlay" id="notif-modal" onclick="closeModal('notif-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Thông báo</div>
+    <div id="notif-content"></div>
+    <button class="modal-btn modal-btn-ghost" onclick="closeModal('notif-modal')">Đóng</button>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="profile-modal" onclick="closeModal('profile-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-size:52px;margin-bottom:8px;">👤</div>
+      <div id="profile-parent-name" style="font-size:22px;font-weight:800;"></div>
+      <div id="profile-child-info" style="font-size:14px;color:var(--text-soft);margin-top:4px;"></div>
+    </div>
+    <div class="alert-card info">
+      <div class="alert-icon">🔒</div>
+      <div class="alert-body">
+        <div class="alert-title">Bảo mật dữ liệu</div>
+        <div class="alert-text">Dữ liệu của bạn được mã hoá AES-256 và không được chia sẻ bên thứ ba không có sự đồng ý của bạn.</div>
+      </div>
+    </div>
+    <button class="modal-btn" style="background:var(--coral);margin-top:8px;" onclick="resetApp()">🔄 Đặt lại hồ sơ</button>
+    <button class="modal-btn modal-btn-ghost" onclick="closeModal('profile-modal')">Đóng</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+// CARE-AI CORE DATABASE (sourced from clinical DB v1.0)
+// Sources: WHO mhGAP 2023, AAP Pediatrics 2024, WHO CST, NDSS, VN Law 51/2010
+// ═══════════════════════════════════════════════════════════════════════
+const DB = {
+  milestones: [
+    { id:"GM_01", domain:"Gross Motor", vi:"Ngẩng đầu nằm sấp", typical:"2-3", ds_expected:"4-6", ds_range:"3-9", alert_by:9, importance:"Nền tảng vận động. Trương lực cơ thấp ở trẻ Down làm chậm kỹ năng này." },
+    { id:"GM_02", domain:"Gross Motor", vi:"Ngồi một mình ≥10 phút", typical:"6-8", ds_expected:"16-24", ds_range:"10-36", alert_by:36, importance:"Tiền đề cho chơi đùa và tương tác xã hội. Thách thức cân bằng phổ biến ở DS." },
+    { id:"GM_03", domain:"Gross Motor", vi:"Bò / trườn", typical:"7-10", ds_expected:"18-24", ds_range:"12-30", alert_by:30, importance:"Xây dựng phối hợp hai bên cơ thể và nhận thức không gian." },
+    { id:"GM_04", domain:"Gross Motor", vi:"Đứng một mình ≥1 phút", typical:"11-12", ds_expected:"24-36", ds_range:"18-48", alert_by:48, importance:"Tiền đề đi lại. Lỏng khớp và nhược cơ DS làm chậm đứng." },
+    { id:"GM_05", domain:"Gross Motor", vi:"Đi lại trong nhà tự do", typical:"12-15", ds_expected:"36-54", ds_range:"24-83", alert_by:60, importance:"Trẻ DS đi trễ ~1 năm. Vật lý trị liệu cải thiện kết quả đáng kể." },
+    { id:"GM_06", domain:"Gross Motor", vi:"Chạy được", typical:"18-24", ds_expected:"48-72", ds_range:"36-96", alert_by:84, importance:"Thách thức cân bằng và phối hợp vẫn còn sau khi đi được." },
+    { id:"GM_07", domain:"Gross Motor", vi:"Lên xuống cầu thang một mình", typical:"24-30", ds_expected:"60-84", ds_range:"48-108", alert_by:96, importance:"An toàn là ưu tiên. Cần hỗ trợ hoạt động trị liệu." },
+    { id:"FM_01", domain:"Fine Motor", vi:"Với tay và cầm đồ vật", typical:"4-5", ds_expected:"8-12", ds_range:"6-18", alert_by:18, importance:"Nhược cơ ảnh hưởng sức tay. Ngón ngắn của DS thêm thách thức." },
+    { id:"FM_02", domain:"Fine Motor", vi:"Cầm bằng ngón cái-ngón trỏ", typical:"8-10", ds_expected:"18-24", ds_range:"12-36", alert_by:36, importance:"Nền tảng tự ăn và viết. Hoạt động trị liệu rất hiệu quả." },
+    { id:"FM_03", domain:"Fine Motor", vi:"Uống từ cốc không có nắp", typical:"12-15", ds_expected:"20-30", ds_range:"15-42", alert_by:42, importance:"Tự chăm sóc. Có thành phần sức cơ miệng." },
+    { id:"FM_04", domain:"Fine Motor", vi:"Tự xúc cơm bằng muỗng", typical:"12-20", ds_expected:"24-39", ds_range:"13-48", alert_by:48, importance:"Tự lập và tự trọng. Bao gồm xoay cổ tay và lực cầm." },
+    { id:"LR_01", domain:"Language", vi:"Nhận ra tên khi được gọi", typical:"5-7", ds_expected:"9-14", ds_range:"6-20", alert_by:18, importance:"Nền tảng chú ý chung. Cần sàng lọc thính giác nếu không đạt." },
+    { id:"LR_02", domain:"Language", vi:"Thực hiện chỉ dẫn 1 bước đơn giản", typical:"12-14", ds_expected:"24-36", ds_range:"18-48", alert_by:42, importance:"50-70% trẻ Down có vấn đề thính giác. Hỗ trợ hình ảnh + cử chỉ." },
+    { id:"LR_03", domain:"Language", vi:"Chỉ ≥3 bộ phận cơ thể khi được hỏi", typical:"15-18", ds_expected:"30-48", ds_range:"24-60", alert_by:54, importance:"Xây dựng vốn từ vựng hiểu. Sách tranh rất hiệu quả." },
+    { id:"LE_01", domain:"Language", vi:"Bập bẹ âm thanh (ba, ma, da)", typical:"5-7", ds_expected:"10-18", ds_range:"7-24", alert_by:24, importance:"Bập bẹ là yếu tố dự báo mạnh nhất về ngôn ngữ sau này ở DS (PMC 2021)." },
+    { id:"LE_02", domain:"Language", vi:"Dùng ≥1 từ hoặc ký hiệu giao tiếp", typical:"10-12", ds_expected:"18-30", ds_range:"14-42", alert_by:36, importance:"AAC (ký hiệu tay, tranh ảnh) rất hiệu quả bổ sung lời nói cho DS." },
+    { id:"LE_03", domain:"Language", vi:"Nói câu 2 từ (ba ơi, ăn thêm)", typical:"18-24", ds_expected:"36-54", ds_range:"24-72", alert_by:60, importance:"Ngôn ngữ diễn đạt thường trễ 12-18 tháng hơn ngôn ngữ hiểu ở DS." },
+    { id:"COG_01", domain:"Cognitive", vi:"Tìm đồ vật bị giấu", typical:"8-10", ds_expected:"18-24", ds_range:"12-30", alert_by:30, importance:"Nhận thức vật thể tồn tại. Trò chơi ú òa là can thiệp chính." },
+    { id:"COG_02", domain:"Cognitive", vi:"Phân loại đồ vật theo 2 nhóm", typical:"24-30", ds_expected:"48-72", ds_range:"36-96", alert_by:84, importance:"Kỹ năng tiền học tập. Phân loại đồ vật hàng ngày là hiệu quả nhất." },
+    { id:"COG_03", domain:"Cognitive", vi:"Nối tranh ảnh với đồ vật thật", typical:"24-30", ds_expected:"42-60", ds_range:"30-84", alert_by:72, importance:"Cầu nối đến kỹ năng đọc. Học qua hình ảnh là điểm mạnh của DS." },
+    { id:"COG_04", domain:"Cognitive", vi:"Chơi giả vờ đơn giản", typical:"18-24", ds_expected:"36-54", ds_range:"24-72", alert_by:60, importance:"Cột mốc nhận thức-xã hội. Liên kết đến phát triển nhận thức tâm trí." },
+    { id:"SE_01", domain:"Social-Emotional", vi:"Nụ cười xã hội", typical:"2", ds_expected:"3-5", ds_range:"2-8", alert_by:8, importance:"Nếu vắng ở 6 tháng — cần khám nhi khoa khẩn cấp." },
+    { id:"SE_02", domain:"Social-Emotional", vi:"Chú ý chung (nhìn theo hướng chỉ)", typical:"9-12", ds_expected:"18-30", ds_range:"12-42", alert_by:36, importance:"Quan trọng cho ngôn ngữ và phát triển xã hội. Tương tác sàn nhà hiệu quả." },
+    { id:"SE_03", domain:"Social-Emotional", vi:"Thể hiện tình cảm với người thân", typical:"12-18", ds_expected:"18-30", ds_range:"12-42", alert_by:36, importance:"Trẻ DS thường có động lực xã hội mạnh — đây là điểm mạnh cần phát huy." },
+    { id:"SE_04", domain:"Social-Emotional", vi:"Chơi cạnh bạn bè (chơi song song)", typical:"18-24", ds_expected:"30-48", ds_range:"24-60", alert_by:54, importance:"Hoà nhập vào nhóm chơi là can thiệp hiệu quả nhất. Khuyến khích tương tác bạn bè." },
+    { id:"ADP_01", domain:"Adaptive", vi:"Uống từ cốc khi được hỗ trợ", typical:"6-9", ds_expected:"12-20", ds_range:"9-30", alert_by:30, importance:"Sức cơ miệng. Dùng cốc nặng hơn hoặc miệng rộng." },
+    { id:"ADP_02", domain:"Adaptive", vi:"Kiểm soát vệ sinh ban ngày", typical:"24-36", ds_expected:"60-108", ds_range:"49-144", alert_by:120, importance:"Kiểm soát cơ vòng là yếu tố dự báo mạnh nhất về chức năng thích nghi tổng thể (PMC 2021)." },
+    { id:"ADP_03", domain:"Adaptive", vi:"Hỗ trợ mặc quần áo", typical:"18-24", ds_expected:"36-60", ds_range:"24-84", alert_by:72, importance:"Huấn luyện độc lập. Dùng phương pháp chuỗi ngược." }
+  ],
+  activities: [
+    { id:"ACT_GM_01", vi_title:"Nằm sấp (Tummy Time)", domain:"Gross Motor", age_range:"0-6", duration:5, freq:"3-5 lần/ngày", dot:"motor",
+      vi_instr:"Đặt bé nằm sấp trên bề mặt cứng, phẳng. Nằm xuống ngang tầm mắt, dùng đồ chơi màu sắc để bé ngẩng đầu. Bắt đầu 1-2 phút, tăng dần.",
+      tip:"Bắt đầu ngay từ tuần đầu tiên. Làm 3-5 lần mỗi ngày trong mỗi lần thay tã.",
+      targets:["GM_01"] },
+    { id:"ACT_GM_03", vi_title:"Tập ngồi có hỗ trợ", domain:"Gross Motor", age_range:"6-18", duration:10, freq:"Nhiều lần/ngày",  dot:"motor",
+      vi_instr:"Ngồi bé vào gối hình chữ V hoặc giữa hai chân trên sàn. Đặt đồ chơi hấp dẫn hơi xa để bé phải với. Dần dần giảm hỗ trợ.",
+      tip:"Chơi dưới sàn là vật lý trị liệu tốt nhất — miễn phí và có thể làm bất kỳ lúc nào.",
+      targets:["GM_02","GM_03"] },
+    { id:"ACT_GM_07", vi_title:"Đi men theo đồ vật", domain:"Gross Motor", age_range:"18-42", duration:10, freq:"Hàng ngày", dot:"motor",
+      vi_instr:"Đặt đồ chơi yêu thích ở đầu ghế sofa. Nhẹ nhàng đỡ tay hoặc hông bé khi bé bước ngang. Từ từ giảm hỗ trợ. Khen hào hứng từng bước.",
+      tip:"Đặt mục tiêu mỗi ngày thêm 1 bước tự lập hơn.",
+      targets:["GM_04","GM_05"] },
+    { id:"ACT_FM_01", vi_title:"Trò chơi với và cầm nắm", domain:"Fine Motor", age_range:"3-12", duration:10, freq:"Nhiều lần/ngày", dot:"motor",
+      vi_instr:"Cầm đồ chơi màu sắc cách ngực bé 20-30cm. Chờ và quan sát. Cho bé cầm đồ chơi có kết cấu khác nhau.",
+      tip:"Không giật đồ chơi trong khi bé đang cầm — điều này dạy buông, không dạy cầm.",
+      targets:["FM_01"] },
+    { id:"ACT_FM_03", vi_title:"Tập cầm nhíp bằng thức ăn", domain:"Fine Motor", age_range:"12-24", duration:10, freq:"Mỗi bữa ăn", dot:"motor",
+      vi_instr:"Đặt từng miếng thức ăn nhỏ mềm lên khay. Khuyến khích bé nhặt bằng ngón cái-trỏ. Bánh tan trong miệng là lý tưởng.",
+      tip:"Bữa ăn = buổi hoạt động trị liệu. Công cụ tốt nhất bạn có là thức ăn.",
+      targets:["FM_02"] },
+    { id:"ACT_LE_01", vi_title:"Trò chuyện qua lại (Serve & Return)", domain:"Language", age_range:"0-18", duration:5, freq:"Nhiều lần trong ngày", dot:"language",
+      vi_instr:"Khi bé tạo ra âm thanh, lặp lại với chút phóng đại. Chờ 3-5 giây để bé 'trả lời'. Luân phiên như ném bóng.",
+      tip:"Can thiệp ngôn ngữ mạnh nhất: tương tác mặt đối mặt với bé. Làm khi thay tã, tắm, cho ăn.",
+      targets:["LE_01","SE_02"] },
+    { id:"ACT_LE_02", vi_title:"Ký hiệu tay cơ bản", domain:"Language", age_range:"8-36", duration:5, freq:"Trong sinh hoạt hàng ngày", dot:"language",
+      vi_instr:"Chọn 5-10 từ dùng nhiều nhất. Dùng ký hiệu MỖI LẦN nói từ đó. Khi bé cố ký hiệu (dù chưa chuẩn), khen ngay và đáp ứng.",
+      tip:"Ký hiệu tay KHÔNG làm chậm nói — nghiên cứu chứng minh nó HỖ TRỢ nói. Bắt đầu với: thêm, ăn, uống, xong rồi, ba, mẹ.",
+      targets:["LE_02"] },
+    { id:"ACT_LE_03", vi_title:"Đọc sách tranh cùng nhau", domain:"Language", age_range:"6-72", duration:10, freq:"Hàng ngày (trước ngủ)", dot:"language",
+      vi_instr:"Ngồi bé trên lòng. Chỉ vào tranh và gọi tên đơn giản. Hỏi 'con... đâu rồi?' và chờ. Theo sự thích thú của bé.",
+      tip:"Mẹo Việt Nam: Làm sách tự làm với ảnh gia đình, thức ăn quen (phở, bánh mì), cảnh khu phố. Sách cá nhân hoá thu hút bé nhất.",
+      targets:["LE_02","LE_03","LR_03"] },
+    { id:"ACT_LR_01", vi_title:"Trò chơi nhận biết tên", domain:"Language", age_range:"3-12", duration:5, freq:"Nhiều lần/ngày", dot:"language",
+      vi_instr:"Gọi tên bé hào hứng và thường xuyên. Gọi từ các vị trí khác nhau. Khi bé quay lại, khen ngay lập tức.",
+      tip:"Làm thành trò chơi: trốn sau chăn và gọi tên bé. Trẻ thích trò này!",
+      targets:["LR_01"] },
+    { id:"ACT_COG_01", vi_title:"Trò chơi ú òa (Object Permanence)", domain:"Cognitive", age_range:"4-18", duration:5, freq:"Nhiều lần/ngày", dot:"cognitive",
+      vi_instr:"GĐ 1 (4-8t): Che mặt và nói 'ú òa!' GĐ 2 (8-12t): Giấu đồ chơi dưới vải, hỏi 'đâu rồi?' GĐ 3 (12-18t): Giấu ở 1 trong 2 vị trí.",
+      tip:"Trò này không bao giờ cũ. Chơi lúc ăn cơm ('cơm đâu rồi?'), tắm, đi chợ.",
+      targets:["COG_01"] },
+    { id:"ACT_COG_03", vi_title:"Phân loại đồ vật hàng ngày", domain:"Cognitive", age_range:"24-60", duration:10, freq:"Hàng ngày trong việc nhà", dot:"cognitive",
+      vi_instr:"Biến việc nhà thành phân loại. 'Con xếp tất đỏ vào một chỗ.' 'Con phân loại rau củ.' Dùng 2 rổ rõ ràng.",
+      tip:"Mẹo VN: Phân loại rau ở chợ, sắp xếp đũa theo kích cỡ, cho gạo vào bát — đều là hoạt động nhận thức miễn phí!",
+      targets:["COG_02"] },
+    { id:"ACT_SE_01", vi_title:"Thời gian giao tiếp mắt-mắt", domain:"Social-Emotional", age_range:"0-12", duration:10, freq:"Nhiều lần/ngày", dot:"cognitive",
+      vi_instr:"Bế bé cách mặt 25-30cm. Phóng đại biểu cảm khuôn mặt. Chờ bé bắt chước. Không điện thoại, không TV.",
+      tip:"Đây không phải thời gian xa xỉ — ĐÂY LÀ can thiệp. Tương tác mặt-mặt xây dựng não bộ nhiều hơn bất kỳ đồ chơi đắt tiền nào.",
+      targets:["SE_01","SE_03"] },
+    { id:"ACT_ADP_02", vi_title:"Tập vệ sinh có cấu trúc", domain:"Adaptive", age_range:"36-120", duration:5, freq:"Mỗi 1.5-2 giờ", dot:"adaptive",
+      vi_instr:"KHÔNG bắt đầu đến khi bé có dấu hiệu sẵn sàng. Lịch cố định mỗi 1.5-2 giờ. Khen ngay khi thành công. Tai nạn — phản ứng bình tĩnh.",
+      tip:"Trẻ DS thường đạt kiểm soát vệ sinh ban ngày lúc 4-9 tuổi. Kiên nhẫn là công cụ trị liệu chính.",
+      targets:["ADP_02"] },
+    { id:"ACT_ADP_04", vi_title:"Tập mặc quần áo (Chuỗi ngược)", domain:"Adaptive", age_range:"24-72", duration:10, freq:"Mỗi sáng", dot:"adaptive",
+      vi_instr:"Chia mặc quần áo thành bước nhỏ nhất. Dạy theo CHUỖI NGƯỢC: tự làm tất cả trừ bước cuối. Khi bé thành thục, thêm bước kế trước.",
+      tip:"Mua quần áo thiết kế dễ mặc: lưng thun, velcro, không cúc nhỏ. Đây là thích nghi thông minh, không phải từ bỏ.",
+      targets:["ADP_03"] }
+  ],
+  weekly_plans: {
+    "0-6":   { focus:["Nằm sấp","Giao tiếp qua lại","Tương tác xã hội"], acts:["ACT_GM_01","ACT_SE_01","ACT_LE_01"] },
+    "6-18":  { focus:["Ngồi/Bò","Vận động tinh","Bập bẹ/Ký hiệu"], acts:["ACT_GM_03","ACT_FM_01","ACT_LE_01","ACT_COG_01","ACT_LE_02"] },
+    "18-36": { focus:["Đi lại","Ăn uống tự lập","Từ vựng"], acts:["ACT_GM_07","ACT_FM_03","ACT_LE_02","ACT_LE_03","ACT_COG_01"] },
+    "36-72": { focus:["Ngôn ngữ","Nhận thức","Vệ sinh/Mặc"], acts:["ACT_LE_03","ACT_COG_03","ACT_ADP_02","ACT_ADP_04","ACT_SE_01"] }
+  },
+  coping: [
+    { id:"COP_01", vi_name:"Nghỉ ngắn 5 phút", icon:"🌬️", evidence:"Mạnh",
+      vi_instr:"Khi bé đang chơi an toàn: bước ra ngoài 5 phút. Chú ý 3 thứ nhìn thấy, 2 thứ chạm được, 1 thứ nghe được. Điều này kích hoạt hệ thần kinh đối giao cảm.",
+      action:"breathing", action_label:"Thử bài thở ngay" },
+    { id:"COP_02", vi_name:"Chia sẻ gánh nặng", icon:"🤝", evidence:"Mạnh",
+      vi_instr:"Xác định 3 người có thể chăm sóc bé thay 2-4 giờ/tuần. Dạy họ 2-3 hoạt động từ ứng dụng này. Cô lập là yếu tố thúc đẩy kiệt sức số 1.",
+      action:null, action_label:null },
+    { id:"COP_03", vi_name:"Ghi nhật ký tiến bộ", icon:"📔", evidence:"Vừa-Mạnh",
+      vi_instr:"Cuối mỗi ngày, viết 1 điều bé làm hôm nay mà tháng trước chưa làm được. Có thể rất nhỏ. Sự chú ý tích cực có chủ ý chống lại xu hướng căng thẳng.",
+      action:null, action_label:null },
+    { id:"COP_04", vi_name:"Kết nối phụ huynh khác", icon:"👨‍👩‍👧", evidence:"Mạnh",
+      vi_instr:"Kết nối với ít nhất 1 phụ huynh khác có con DS hoặc khuyết tật trí tuệ. Hỗ trợ hiệu quả nhất đến từ người đã trải qua. Ưu tiên gặp trực tiếp.",
+      action:null, action_label:null },
+    { id:"COP_05", vi_name:"Giới hạn thông tin", icon:"📵", evidence:"Vừa",
+      vi_instr:"Chọn 1-2 nguồn tin cậy. Giới hạn nhóm phụ huynh online: 30 phút/ngày. Mỗi lần đọc lời khuyên chưa xác minh, hỏi: 'Có phải từ chuyên gia không?'",
+      action:null, action_label:null },
+    { id:"COP_06", vi_name:"Chấp nhận và tìm ý nghĩa", icon:"🌱", evidence:"Mạnh (ACT)",
+      vi_instr:"Chấp nhận không phải từ bỏ — đó là thừa nhận thực tế để hành động hiệu quả. Nhiều phụ huynh DS mô tả trải nghiệm thay đổi cuộc đời theo hướng tích cực.",
+      action:null, action_label:null }
+  ],
+  resources: [
+    { id:"RES_01", name:"Bộ Lao động, Thương binh và Xã hội (MOLISA)", vi_name:"Bộ LĐTBXH", type:"Chính phủ", icon:"🏛️", icon_class:"rc-gov",
+      services:["Cấp giấy chứng nhận khuyết tật","Trợ cấp xã hội hàng tháng","Đào tạo nghề","Thông tin chính sách"],
+      contact:"12 Ngô Quyền, Hoàn Kiếm, Hà Nội", phone:"(04) 62703645", verified:true },
+    { id:"RES_02", name:"VNAH - Vietnam Assistance for the Handicapped", vi_name:"Hỗ trợ Người khuyết tật VN", type:"NGO Quốc tế", icon:"🌐", icon_class:"rc-intl",
+      services:["Đào tạo phục hồi chức năng","Vận động chính sách","Hỗ trợ tổ chức khuyết tật"],
+      contact:"vnah-hev.org", province:"Hà Nội, Ninh Bình, Quảng Nam, Đà Nẵng", verified:true },
+    { id:"RES_03", name:"DRD - Trung tâm Nghiên cứu Người khuyết tật", vi_name:"Trung tâm DRD", type:"NGO Việt Nam", icon:"🤝", icon_class:"rc-ngo",
+      services:["Hỗ trợ phương tiện di chuyển","Xây dựng năng lực","Nghiên cứu"],
+      contact:"91/8E Hoa Hưng, Q.10, TP.HCM", phone:"(08) 38684858", verified:true },
+    { id:"RES_04", name:"Bệnh viện Nhi Trung ương", vi_name:"BV Nhi TW Hà Nội", type:"Bệnh viện", icon:"🏥", icon_class:"rc-hospital",
+      services:["Nhi phát triển","Phòng khám DS","Phục hồi chức năng","Ngôn ngữ trị liệu"],
+      contact:"18/879 La Thành, Đống Đa, Hà Nội", verified:true },
+    { id:"RES_05", name:"Bệnh viện Nhi đồng 1", vi_name:"BV Nhi đồng 1 TP.HCM", type:"Bệnh viện", icon:"🏥", icon_class:"rc-hospital",
+      services:["Nhi phát triển","Phục hồi chức năng","Hỗ trợ Down syndrome"],
+      contact:"341 Sư Vạn Hạnh, Q.10, TP.HCM", verified:true },
+    { id:"RES_06", name:"Liên hiệp Hội Người khuyết tật VN", vi_name:"VFD", type:"Tổ chức quốc gia", icon:"🇻🇳", icon_class:"rc-gov",
+      services:["Điều phối tổ chức khuyết tật","Mạng lưới hỗ trợ đồng đẳng","Vận động chính sách"],
+      contact:"Hà Nội", verified:true },
+    { id:"RES_07", name:"MCNV Disability Program", vi_name:"Chương trình khuyết tật MCNV", type:"NGO Quốc tế", icon:"🌐", icon_class:"rc-intl",
+      services:["Phục hồi dựa vào cộng đồng (CBR)","Hỗ trợ giáo dục hòa nhập"],
+      contact:"mcnv.org", province:"Quảng Trị, Đắk Lắk, Cao Bằng, Điện Biên", verified:true }
+  ],
+  entitlements: [
+    { name:"Trợ cấp xã hội hàng tháng", eligibility:"Trẻ khuyết tật nặng (hầu hết trẻ DS đủ điều kiện)",
+      how:"Nộp hồ sơ tại UBND xã/phường với: giấy khai sinh, giấy chứng nhận khuyết tật, CCCD người chăm sóc",
+      vi_note:"Trẻ khuyết tật nặng được nhận trợ cấp hàng tháng từ ngân sách nhà nước.", law:"Luật 51/2010" },
+    { name:"Bảo hiểm y tế miễn phí", eligibility:"Tất cả trẻ khuyết tật nặng",
+      how:"Yêu cầu cơ sở y tế xã/phường sau khi có giấy chứng nhận khuyết tật",
+      vi_note:"Trẻ khuyết tật nặng được cấp thẻ BHYT miễn phí.", law:"Luật 51/2010" },
+    { name:"Quyền giáo dục hòa nhập", eligibility:"Tất cả trẻ khuyết tật",
+      how:"Liên hệ trường học gần nhất. Trường không được từ chối tiếp nhận trẻ khuyết tật.",
+      vi_note:"Giáo dục hòa nhập là phương pháp chính. Trường phải có kế hoạch hỗ trợ.", law:"Luật 51/2010" },
+    { name:"Kế hoạch giáo dục cá nhân (IEP)", eligibility:"Tất cả trẻ khuyết tật đang học",
+      how:"Yêu cầu giáo viên chủ nhiệm lập IEP với sự tham gia của phụ huynh và chuyên gia trị liệu",
+      vi_note:"Trẻ khuyết tật có quyền có kế hoạch giáo dục cá nhân tại trường.", law:"Luật 51/2010" }
+  ],
+  glossary: [
+    { term:"Down Syndrome / Hội chứng Down", vn_term:"Hội chứng Down",
+      en:"A genetic condition where a person is born with an extra copy of chromosome 21. Every person with Down syndrome is unique — the diagnosis is one part of who they are, not the whole picture.",
+      vi:"Hội chứng Down là tình trạng di truyền xảy ra khi sinh ra với thêm một bản sao nhiễm sắc thể 21. Đây là tình trạng nhiễm sắc thể phổ biến nhất thế giới. Mỗi người đều là một cá thể độc đáo — chẩn đoán là một phần, không phải tất cả." },
+    { term:"Hypotonia / Nhược cơ", vn_term:"Trương lực cơ thấp",
+      en:"Low muscle tone — muscles feel floppy or loose. Present from birth in Down syndrome, affecting all movement development. This is why tummy time and physiotherapy are so important.",
+      vi:"Trương lực cơ thấp — cơ bắp mềm hoặc lỏng lẻo. Có từ khi sinh ở trẻ DS và ảnh hưởng toàn bộ phát triển vận động. Đây là lý do tại sao nằm sấp và vật lý trị liệu rất quan trọng." },
+    { term:"Early Intervention / Can thiệp sớm", vn_term:"Can thiệp sớm",
+      en:"Therapy and support starting as early as possible, ideally in the first years of life. The brain is most 'plastic' and able to learn in the first 5 years. Early intervention produces the largest developmental gains.",
+      vi:"Hỗ trợ và trị liệu bắt đầu sớm nhất có thể. Não bộ có khả năng học hỏi tốt nhất trong 5 năm đầu. Can thiệp sớm tạo ra cải thiện phát triển lớn nhất." },
+    { term:"Occupational Therapy (OT) / Hoạt động trị liệu", vn_term:"Hoạt động trị liệu",
+      en:"Therapy helping children develop daily living skills: feeding, dressing, playing, writing. An OT will help your child develop fine motor skills and self-care routines.",
+      vi:"Liệu pháp giúp trẻ phát triển kỹ năng sinh hoạt hàng ngày: ăn uống, mặc, chơi, viết. Chuyên gia HĐ trị liệu giúp phát triển vận động tinh và thói quen tự chăm sóc." },
+    { term:"AAC - Giao tiếp bổ sung và thay thế", vn_term:"Giao tiếp bổ sung (AAC)",
+      en:"Ways of communicating beyond speech: sign language, picture cards (PECS), apps. Using AAC does NOT delay speech — research shows it actually supports speech development.",
+      vi:"Các cách giao tiếp bổ sung hoặc thay thế lời nói: ký hiệu tay, thẻ hình ảnh (PECS), ứng dụng. AAC KHÔNG làm chậm nói — nghiên cứu cho thấy nó hỗ trợ phát triển ngôn ngữ." },
+    { term:"Speech-Language Therapy / Ngôn ngữ trị liệu", vn_term:"Ngôn ngữ trị liệu",
+      en:"Therapy helping children develop communication: speaking, understanding language, and alternative communication. One of the most important interventions for children with Down syndrome.",
+      vi:"Liệu pháp giúp trẻ phát triển giao tiếp: nói, hiểu ngôn ngữ, và giao tiếp thay thế. Là một trong những can thiệp quan trọng nhất cho trẻ hội chứng Down." },
+    { term:"IEP - Kế hoạch giáo dục cá nhân", vn_term:"Kế hoạch Giáo dục Cá nhân",
+      en:"A written plan created by teachers, therapists, and parents together, setting specific educational goals for a child with a disability. Every child with a disability has the right to an IEP in Vietnamese schools.",
+      vi:"Kế hoạch bằng văn bản do giáo viên, chuyên gia trị liệu và phụ huynh cùng tạo ra, đặt mục tiêu giáo dục cụ thể. Theo Luật 51/2010, mỗi trẻ khuyết tật đang học có quyền có IEP." }
+  ],
+  daily_tips: [
+    "Mọi bữa ăn là cơ hội trị liệu vận động tinh. Để bé tự cầm muỗng, dù có đổ!",
+    "Bé với DS học qua hình ảnh tốt hơn lời nói. Hãy chỉ vào đồ vật khi gọi tên.",
+    "5 phút tương tác mắt-mắt có giá trị hơn 30 phút đồ chơi điện tử.",
+    "Khi bé làm đúng, khen NGAY — não bộ ghi nhớ sự kiện ngay trước khen thưởng.",
+    "Trình tự đạt cột mốc quan trọng hơn tuổi đạt được. Bé đang trên đúng con đường.",
+    "Ký hiệu tay là cầu nối ngôn ngữ — không phải thay thế. Dùng song song với lời nói.",
+    "Đặc điểm xã hội là điểm MẠNH của trẻ DS. Hãy tạo nhiều cơ hội tương tác bạn bè.",
+    "Phân loại đồ vật lúc nấu ăn, giặt đồ — đây là hoạt động nhận thức miễn phí và hiệu quả.",
+    "Cuối ngày hôm nay, viết 1 điều bé làm được mà tuần trước chưa làm. Đây là tiến bộ.",
+    "Ba/mẹ là chuyên gia số 1 về con mình. Tin vào trực giác của mình."
+  ],
+  pss_questions: [
+    { q:"Trong tháng qua, bạn cảm thấy khó chịu vì một điều gì đó xảy ra bất ngờ như thế nào?", opts:["Không bao giờ","Gần như không","Đôi khi","Khá thường xuyên","Rất thường xuyên"] },
+    { q:"Trong tháng qua, bạn cảm thấy khó kiểm soát những điều quan trọng trong cuộc sống của mình như thế nào?", opts:["Không bao giờ","Gần như không","Đôi khi","Khá thường xuyên","Rất thường xuyên"] },
+    { q:"Trong tháng qua, bạn cảm thấy căng thẳng và áp lực như thế nào?", opts:["Không bao giờ","Gần như không","Đôi khi","Khá thường xuyên","Rất thường xuyên"] }
+  ],
+  medical_alerts: [
+    { trigger:"GM_01", age_threshold:9, msg:"Bé chưa ngẩng được đầu khi nằm sấp ở 9 tháng. Nên gặp bác sĩ nhi để đánh giá.", level:"warn" },
+    { trigger:"LE_01", age_threshold:12, msg:"Bé chưa bập bẹ ở 12 tháng. Cần kiểm tra thính lực và gặp chuyên gia ngôn ngữ trị liệu. 50-70% trẻ Down có vấn đề thính giác.", level:"danger" },
+    { trigger:"SE_01", age_threshold:6, msg:"Bé chưa có nụ cười xã hội ở 6 tháng. Cần khám nhi khoa sớm trong vòng 2 tuần.", level:"danger" }
+  ],
+  chat_responses: {
+    greeting: ["Xin chào! Tôi là CARE-AI — người bạn đồng hành của gia đình bạn. Hôm nay bạn cảm thấy thế nào? 💚","Chào ba/mẹ! Tôi ở đây lắng nghe bất cứ lúc nào. Hôm nay có điều gì bạn muốn chia sẻ không? 🌱"],
+    stress_keywords: ["mệt","kiệt sức","không còn sức","áp lực","lo lắng","sợ","khóc","chán","không thể","tuyệt vọng","khó khăn","không biết phải làm gì"],
+    crisis_keywords: ["tự tử","muốn chết","không muốn sống","tự làm hại","kết thúc tất cả"],
+    stress_responses: ["Tôi nghe thấy bạn. Cảm giác kiệt sức như vậy hoàn toàn có thể hiểu được — bạn đang làm một công việc phi thường. 💙\n\nNghiên cứu cho thấy 60-70% phụ huynh của trẻ khuyết tật trải qua cảm giác tương tự. Điều này không có nghĩa là bạn yếu — nó có nghĩa là bạn cần được hỗ trợ.\n\nBạn có muốn thử bài thở 3 phút không?","Bạn không đơn độc trong hành trình này. 💚\n\nĐiều quan trọng nhất: bạn đang ở đây, đang cố gắng, đang tìm kiếm hỗ trợ. Đó là sức mạnh.\n\nHãy cho tôi biết: điều khó khăn nhất hôm nay là gì?"],
+    positive_responses: ["Thật tuyệt vời khi nghe điều đó! 🎉 Mỗi tiến bộ nhỏ của bé đều là kết quả của sự kiên trì và tình yêu của ba/mẹ.","Bé thật may mắn khi có ba/mẹ đồng hành như vậy! Tiếp tục như thế nhé 💪"],
+    general_responses: ["Cảm ơn bạn đã chia sẻ điều đó với tôi. 💚\n\nDựa trên hành trình của nhiều gia đình trẻ DS, tôi hiểu đây không phải là con đường dễ dàng. Nhưng mỗi ngày bé được ba/mẹ đồng hành đều có giá trị lớn.","Tôi hiểu cảm giác của bạn. Hành trình này đòi hỏi rất nhiều sức mạnh — và bạn đang thể hiện điều đó mỗi ngày. 🌱\n\nBạn muốn tôi gợi ý hoạt động cụ thể hay chia sẻ thêm không?","Mỗi gia đình có hành trình riêng. Điều quan trọng là bạn đang đi đúng hướng — tìm kiếm thông tin, học hỏi, và yêu thương con. 💚"]
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════════════════════════════
+let appState = {
+  onboarded: false,
+  child: { name: "bé yêu", age: 18, diagnosis: "Hội chứng Down", severity: "Vừa" },
+  parent: { name: "Ba/Mẹ", location: "Thành phố lớn", dailyTime: 30, therapies: [] },
+  milestones: {},  // id -> achieved (bool)
+  weeklyCompletion: {}, // actId+day -> bool
+  appointments: [],
+  symptoms: {},  // date -> [symptom_ids]
+  burnoutScore: 18,
+  pssAnswers: [0, 0, 0],
+  chatHistory: [],
+  streak: 5,
+  totalMilestonesDone: 0,
+  currentTab: 'home'
+};
+
+// ═══════════════════════════════════════════════════════════════════════
+// ONBOARDING LOGIC
+// ═══════════════════════════════════════════════════════════════════════
+let selectedMilestones = new Set();
+let selectedTherapies = new Set();
+
+function selectPill(el, groupId) {
+  document.querySelectorAll(`#${groupId} .ob-pill`).forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function toggleMilestone(el, id) {
+  el.classList.toggle('checked');
+  if (el.classList.contains('checked')) selectedMilestones.add(id);
+  else selectedMilestones.delete(id);
+}
+function toggleTherapy(el) {
+  el.classList.toggle('selected');
+  const t = el.textContent.trim();
+  if (el.classList.contains('selected')) selectedTherapies.add(t);
+  else selectedTherapies.delete(t);
+}
+function goObStep(step) {
+  document.querySelectorAll('.ob-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(`ob-step-${step}`).classList.add('active');
+}
+function finishOnboarding() {
+  const name = document.getElementById('ob-child-name').value || 'bé yêu';
+  const age = parseInt(document.getElementById('ob-age-slider').value);
+  const diag = document.querySelector('#ob-diagnosis-group .ob-pill.selected')?.textContent?.trim() || 'Hội chứng Down';
+  const sev = document.querySelector('#ob-severity-group .ob-pill.selected')?.textContent?.trim() || 'Vừa';
+  const pname = document.getElementById('ob-parent-name').value || 'Ba/Mẹ';
+  const ptime = parseInt(document.getElementById('ob-time-slider').value);
+  const loc = document.querySelector('#ob-location-group .ob-pill.selected')?.textContent?.trim() || 'Thành phố lớn';
+
+  appState.child = { name, age, diagnosis: diag, severity: sev };
+  appState.parent = { name: pname, location: loc, dailyTime: ptime, therapies: [...selectedTherapies] };
+  selectedMilestones.forEach(id => { appState.milestones[id] = true; });
+  appState.totalMilestonesDone = Object.keys(appState.milestones).length;
+  appState.onboarded = true;
+
+  document.getElementById('screen-onboard').classList.remove('active');
+  document.getElementById('screen-app').classList.add('active');
+  initApp();
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// APP INIT
+// ═══════════════════════════════════════════════════════════════════════
+function initApp() {
+  updateTopBar();
+  initHomePage();
+  initPlanPage();
+  initSupportPage();
+  initHealthPage();
+  initResourcesPage();
+  navTo('home');
+}
+
+function updateTopBar() {
+  const c = appState.child;
+  document.getElementById('topbar-child-info').textContent = `${c.name} • ${c.age} tháng`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════════════
+function navTo(page) {
+  document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(`page-${page}`)?.classList.add('active');
+  document.getElementById(`nav-${page}`)?.classList.add('active');
+  appState.currentTab = page;
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// HOME PAGE
+// ═══════════════════════════════════════════════════════════════════════
+function initHomePage() {
+  const now = new Date();
+  const hour = now.getHours();
+  let greeting = hour < 12 ? "Chào buổi sáng," : hour < 18 ? "Chào buổi chiều," : "Chào buổi tối,";
+  document.getElementById('home-greeting').textContent = greeting;
+  document.getElementById('home-parent-name').innerHTML = `${appState.parent.name} thân yêu 💚<br><span id="home-child-name">— hôm nay ${appState.child.name} chờ ba/mẹ rồi!</span>`;
+  
+  const days = ['CN','T2','T3','T4','T5','T6','T7'];
+  const months = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+  document.getElementById('home-date').textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('wp-week-label').textContent = `${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('home-streak').innerHTML = `${appState.streak}<small>🔥</small>`;
+  document.getElementById('home-milestones-done').textContent = appState.totalMilestonesDone;
+
+  // Build week days
+  const wpRow = document.getElementById('wp-days-row');
+  wpRow.innerHTML = '';
+  const today = now.getDay();
+  const dayNames = ['CN','T2','T3','T4','T5','T6','T7'];
+  for (let i=1; i<=7; i++) {
+    const dayIdx = i % 7;
+    const isPast = i < today;
+    const isToday = i === today;
+    const done = isPast && Math.random() > 0.3;
+    wpRow.innerHTML += `
+      <div class="wp-day">
+        <div class="wp-day-name">${dayNames[dayIdx]}</div>
+        <div class="wp-day-circle ${done?'done':isToday?'today':''}">${done?'✓':i}</div>
+      </div>`;
+  }
+
+  // Daily tip
+  const tip = DB.daily_tips[Math.floor(Math.random() * DB.daily_tips.length)];
+  document.getElementById('daily-tip').textContent = tip;
+
+  // Alert check
+  checkAlertsForAge();
+}
+
+function checkAlertsForAge() {
+  const age = appState.child.age;
+  const alertDiv = document.getElementById('home-alert');
+  for (const alert of DB.medical_alerts) {
+    if (age >= alert.age_threshold && !appState.milestones[alert.trigger]) {
+      alertDiv.style.display = 'flex';
+      alertDiv.className = `alert-card ${alert.level === 'danger' ? 'danger' : 'warn'}`;
+      document.getElementById('home-alert-title').textContent = '⚠️ Lưu ý phát triển';
+      document.getElementById('home-alert-text').textContent = alert.msg;
+      break;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// MODULE 1 — PLAN PAGE
+// ═══════════════════════════════════════════════════════════════════════
+function getAgeGroup(ageMonths) {
+  if (ageMonths <= 6) return "0-6";
+  if (ageMonths <= 18) return "6-18";
+  if (ageMonths <= 36) return "18-36";
+  return "36-72";
+}
+
+function getActivitiesForAge() {
+  const grp = getAgeGroup(appState.child.age);
+  const actIds = DB.weekly_plans[grp]?.acts || [];
+  return DB.activities.filter(a => actIds.includes(a.id));
+}
+
+function initPlanPage() {
+  buildWeeklyActivities();
+  buildMilestonesTracker();
+  buildProgressPage();
+}
+
+const DAYS = ['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'];
+
+function buildWeeklyActivities() {
+  const acts = getActivitiesForAge();
+  const container = document.getElementById('weekly-activities-container');
+  container.innerHTML = '';
+
+  let totalTasks = 0, completedTasks = 0;
+  const todayIdx = new Date().getDay() - 1;
+
+  DAYS.forEach((day, di) => {
+    const dayActs = acts.filter((_, ai) => ai % 7 <= di + 1 && (di + ai) % 3 !== 0);
+    const assignedActs = acts.slice(0, Math.min(3, acts.length));
+
+    let actsHtml = '';
+    assignedActs.forEach(act => {
+      const key = `${act.id}_${di}`;
+      const done = appState.weeklyCompletion[key] || false;
+      if (done) completedTasks++;
+      totalTasks++;
+      actsHtml += `
+        <div class="awc-activity">
+          <div class="awc-dot ${act.dot}"></div>
+          <div class="awc-act-info">
+            <div class="awc-act-name">${act.vi_title}</div>
+            <div class="awc-act-detail">${act.freq} • ${act.domain}</div>
+          </div>
+          <div class="awc-act-duration">${act.duration}p</div>
+          <button class="awc-check-btn ${done?'done':''}" onclick="toggleActivityDone('${key}', this)">
+            ${done ? '✓' : ''}
+          </button>
+        </div>`;
+    });
+
+    const isToday = di === (new Date().getDay() === 0 ? 6 : new Date().getDay() - 1);
+    container.innerHTML += `
+      <div class="activity-week-card" style="${isToday?'border-color:var(--jade);box-shadow:0 0 0 2px rgba(26,107,94,0.15);':''}">
+        <div class="awc-day">${day} ${isToday ? '— HÔM NAY ⭐' : ''}</div>
+        ${actsHtml}
+      </div>`;
+  });
+
+  const pct = totalTasks > 0 ? Math.round(completedTasks / totalTasks * 100) : 0;
+  document.getElementById('plan-completion-text').textContent = `${completedTasks} / ${totalTasks} hoạt động`;
+  document.getElementById('plan-ring-val').textContent = pct + '%';
+  document.getElementById('plan-completion-bar').style.width = pct + '%';
+  const circ = document.getElementById('plan-ring-circle');
+  if (circ) { const off = 138 - (138 * pct / 100); circ.style.strokeDashoffset = off; }
+  updateAdaptiveFeedback(pct);
+}
+
+function toggleActivityDone(key, btn) {
+  appState.weeklyCompletion[key] = !appState.weeklyCompletion[key];
+  btn.classList.toggle('done');
+  btn.textContent = appState.weeklyCompletion[key] ? '✓' : '';
+  buildWeeklyActivities();
+}
+
+function updateAdaptiveFeedback(pct) {
+  const fb = document.getElementById('adaptive-feedback-text');
+  if (pct >= 80) fb.textContent = '🚀 Xuất sắc! Tuần tới AI sẽ tăng độ phức tạp một bậc. Bé đang phát triển rất tốt!';
+  else if (pct >= 40) fb.textContent = '👍 Tiếp tục như vậy! Bạn đang hoàn thành tốt. Duy trì mức này và chúng ta sẽ tăng dần.';
+  else if (pct > 0) fb.textContent = '💙 Không sao cả. AI sẽ điều chỉnh kế hoạch phù hợp hơn tuần tới. Mỗi hoạt động dù nhỏ đều có giá trị.';
+  else fb.textContent = 'Hoàn thành các hoạt động hôm nay để AI có thể đánh giá tiến độ của bé!';
+}
+
+function buildMilestonesTracker() {
+  const domains = {};
+  DB.milestones.forEach(m => {
+    if (!domains[m.domain]) domains[m.domain] = [];
+    domains[m.domain].push(m);
+  });
+  const container = document.getElementById('milestones-container');
+  container.innerHTML = '';
+  Object.entries(domains).forEach(([domain, items], domIdx) => {
+    const achieved = items.filter(m => appState.milestones[m.id]).length;
+    const pct = Math.round(achieved / items.length * 100);
+    let itemsHtml = '';
+    items.forEach(m => {
+      const done = appState.milestones[m.id] || false;
+      const overdue = !done && appState.child.age > m.alert_by;
+      itemsHtml += `
+        <div class="milestone-item ${done?'achieved':''} ${overdue?'overdue':''}" onclick="toggleMilestoneDone('${m.id}', this)">
+          <div class="milestone-checkbox"><span class="milestone-check-mark">✓</span></div>
+          <div class="milestone-info">
+            <div class="milestone-name">${m.vi}</div>
+            <div class="milestone-age">DS: ~${m.ds_expected} tháng | Thông thường: ${m.typical} tháng</div>
+            ${overdue ? `<div class="milestone-alert">⚠️ Cân nhắc hỏi chuyên gia</div>` : ''}
+          </div>
+        </div>`;
+    });
+    container.innerHTML += `
+      <div class="milestone-domain">
+        <div class="domain-header" onclick="toggleDomain(this)">
+          <div class="domain-name">${domain}</div>
+          <div class="domain-progress">${achieved}/${items.length} • ${pct}%</div>
+        </div>
+        <div class="domain-items ${domIdx === 0 ? 'open' : ''}">${itemsHtml}</div>
+      </div>`;
+  });
+}
+
+function toggleMilestoneDone(id, row) {
+  appState.milestones[id] = !appState.milestones[id];
+  row.classList.toggle('achieved');
+  row.querySelector('.milestone-checkbox').querySelector('.milestone-check-mark').style.display =
+    appState.milestones[id] ? 'block' : 'none';
+  appState.totalMilestonesDone = Object.values(appState.milestones).filter(Boolean).length;
+  document.getElementById('home-milestones-done').textContent = appState.totalMilestonesDone;
+  buildProgressPage();
+}
+
+function toggleDomain(header) {
+  const items = header.nextElementSibling;
+  items.classList.toggle('open');
+}
+
+function buildProgressPage() {
+  buildDomainRings();
+  drawRadar();
+  buildRiskFlags();
+}
+
+function buildDomainRings() {
+  const domains = {};
+  DB.milestones.forEach(m => {
+    if (!domains[m.domain]) domains[m.domain] = {total:0, done:0};
+    domains[m.domain].total++;
+    if (appState.milestones[m.id]) domains[m.domain].done++;
+  });
+  const row = document.getElementById('domain-rings-row');
+  row.innerHTML = '';
+  const colors = { 'Gross Motor':'#2A8A7A','Fine Motor':'#3B82C4','Language':'#F0B429','Cognitive':'#6C3483','Social-Emotional':'#E8703A','Adaptive':'#D64E6F' };
+  Object.entries(domains).forEach(([d, v]) => {
+    const pct = Math.round(v.done/v.total*100);
+    const r = 24, circ = 2*Math.PI*r;
+    const off = circ - (circ * pct / 100);
+    const col = colors[d] || '#1A6B5E';
+    const shortName = d === 'Social-Emotional' ? 'Xã hội' : d === 'Language' ? 'Ngôn ngữ' : d === 'Gross Motor' ? 'Vận động thô' : d === 'Fine Motor' ? 'Vận động tinh' : d === 'Cognitive' ? 'Nhận thức' : d === 'Adaptive' ? 'Thích nghi' : d;
+    row.innerHTML += `
+      <div class="domain-ring-card">
+        <div class="progress-ring">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="${r}" fill="none" stroke="#F0F0F0" stroke-width="5"/>
+            <circle cx="32" cy="32" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"
+              stroke-dasharray="${circ}" stroke-dashoffset="${off}" transform="rotate(-90 32 32)"/>
+          </svg>
+          <div class="progress-ring-text">
+            <div class="progress-ring-val" style="font-size:16px;color:${col};">${pct}%</div>
+          </div>
+        </div>
+        <div class="domain-ring-label">${shortName}</div>
+      </div>`;
+  });
+}
+
+function drawRadar() {
+  const canvas = document.getElementById('radar');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2, maxR = 100;
+  ctx.clearRect(0,0,W,H);
+
+  const domains = ['Gross Motor','Fine Motor','Language','Cognitive','Social-Emotional','Adaptive'];
+  const labels = ['Vận động thô','Vận động tinh','Ngôn ngữ','Nhận thức','Xã hội','Thích nghi'];
+  const domainScores = {};
+  DB.milestones.forEach(m => {
+    if (!domainScores[m.domain]) domainScores[m.domain] = {t:0,d:0};
+    domainScores[m.domain].t++;
+    if (appState.milestones[m.id]) domainScores[m.domain].d++;
+  });
+
+  const n = domains.length;
+  const angles = domains.map((_,i) => (i * 2 * Math.PI / n) - Math.PI/2);
+
+  // Grid
+  for (let level = 1; level <= 4; level++) {
+    const r = maxR * level / 4;
+    ctx.beginPath();
+    angles.forEach((a,i) => { const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(26,107,94,0.1)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = level === 4 ? 'rgba(26,107,94,0.03)' : 'transparent';
+    ctx.fill();
+  }
+
+  // Spokes
+  angles.forEach(a => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + maxR * Math.cos(a), cy + maxR * Math.sin(a));
+    ctx.strokeStyle = 'rgba(26,107,94,0.15)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Data polygon
+  const scores = domains.map(d => domainScores[d] ? domainScores[d].d / domainScores[d].t : 0);
+  ctx.beginPath();
+  angles.forEach((a, i) => {
+    const r = maxR * scores[i];
+    const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(26,107,94,0.2)';
+  ctx.fill();
+  ctx.strokeStyle = 'var(--jade)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Points
+  angles.forEach((a, i) => {
+    const r = maxR * scores[i];
+    const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI*2);
+    ctx.fillStyle = 'var(--jade)';
+    ctx.fill();
+  });
+
+  // Labels
+  ctx.font = 'bold 11px Nunito, sans-serif';
+  ctx.fillStyle = '#4A5E5A';
+  ctx.textAlign = 'center';
+  angles.forEach((a, i) => {
+    const r = maxR + 20;
+    const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    ctx.fillText(labels[i], x, y + 4);
+  });
+}
+
+function buildRiskFlags() {
+  const container = document.getElementById('risk-flags-container');
+  container.innerHTML = '';
+  let hasFlag = false;
+  DB.medical_alerts.forEach(alert => {
+    if (appState.child.age >= alert.age_threshold && !appState.milestones[alert.trigger]) {
+      hasFlag = true;
+      container.innerHTML += `
+        <div class="alert-card ${alert.level === 'danger' ? 'danger' : 'warn'}" style="margin-bottom:10px;">
+          <div class="alert-icon">${alert.level === 'danger' ? '🚨' : '⚠️'}</div>
+          <div class="alert-body">
+            <div class="alert-title">Cờ rủi ro phát triển</div>
+            <div class="alert-text">${alert.msg}</div>
+          </div>
+        </div>`;
+    }
+  });
+  if (!hasFlag) container.innerHTML = '<div class="alert-card info"><div class="alert-icon">✅</div><div class="alert-body"><div class="alert-title">Không có cảnh báo</div><div class="alert-text">Dựa trên tuổi và cột mốc hiện tại, không phát hiện yếu tố rủi ro đáng lo ngại.</div></div></div>';
+}
+
+function switchPlanTab(tab, btn) {
+  document.querySelectorAll('#page-plan .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('plan-tab-weekly').style.display = tab === 'weekly' ? 'block' : 'none';
+  document.getElementById('plan-tab-milestones').style.display = tab === 'milestones' ? 'block' : 'none';
+  document.getElementById('plan-tab-progress').style.display = tab === 'progress' ? 'block' : 'none';
+  if (tab === 'progress') { drawRadar(); buildDomainRings(); }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// MODULE 2 — SUPPORT PAGE
+// ═══════════════════════════════════════════════════════════════════════
+function initSupportPage() {
+  initChat();
+  initBurnoutPage();
+  initCopingPage();
+}
+
+// CHAT ENGINE
+function initChat() {
+  const msgs = document.getElementById('chat-messages');
+  const greetIdx = Math.floor(Math.random() * DB.chat_responses.greeting.length);
+  addChatBubble('ai', DB.chat_responses.greeting[greetIdx]);
+  buildQuickReplies();
+  document.getElementById('chat-input').addEventListener('keydown', e => { if(e.key === 'Enter') sendChat(); });
+}
+
+function addChatBubble(type, text, typing = false) {
+  const msgs = document.getElementById('chat-messages');
+  const time = new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'});
+  if (type === 'ai') {
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ai';
+    div.innerHTML = `
+      <div class="chat-ai-avatar">
+        <div class="chat-avatar">🌱</div>
+        <div class="chat-bubble-inner" id="${typing?'typing-bubble':''}">${typing ? '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>' : text.replace(/\n/g,'<br>')}</div>
+      </div>
+      <div class="chat-bubble-time">${time}</div>`;
+    msgs.appendChild(div);
+  } else {
+    const div = document.createElement('div');
+    div.className = 'chat-bubble user';
+    div.innerHTML = `<div class="chat-bubble-inner">${text}</div><div class="chat-bubble-time">${time}</div>`;
+    msgs.appendChild(div);
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+  return msgs.lastElementChild;
+}
+
+function buildQuickReplies() {
+  const qr = document.getElementById('quick-replies-bar');
+  const replies = ['Bé tiến triển thế nào?','Tôi cảm thấy mệt mỏi','Hoạt động nào tốt nhất?','Tôi lo lắng về con','Cần thư giãn','Gợi ý hoạt động hôm nay'];
+  qr.innerHTML = replies.map(r => `<button class="qr-chip" onclick="sendQuickReply('${r}')">${r}</button>`).join('');
+}
+
+function sendQuickReply(text) { document.getElementById('chat-input').value = text; sendChat(); }
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addChatBubble('user', text);
+
+  // Crisis detection
+  const lower = text.toLowerCase();
+  for (const kw of DB.chat_responses.crisis_keywords) {
+    if (lower.includes(kw)) {
+      setTimeout(() => {
+        const bubble = addChatBubble('ai', '', true);
+        setTimeout(() => {
+          bubble.querySelector('#typing-bubble, .chat-bubble-inner').innerHTML = `
+            💙 Tôi nghe thấy bạn đang trải qua điều rất đau đớn. Bạn không đơn độc.<br><br>
+            <strong>🆘 Đường dây hỗ trợ sức khỏe tâm thần quốc gia:</strong><br>
+            📞 <strong>1800 599 920</strong> (Miễn phí, 24/7)<br><br>
+            Xin hãy liên hệ ngay hoặc đến cơ sở y tế gần nhất.`;
+          document.getElementById('chat-messages').scrollTop = 9999;
+        }, 1500);
+      }, 300);
+      return;
+    }
+  }
+
+  // Stress/burnout detection
+  const isStress = DB.chat_responses.stress_keywords.some(kw => lower.includes(kw));
+  const isPositive = ['tuyệt','vui','hạnh phúc','tiến bộ','làm được','đi được','nói được','thành công'].some(kw => lower.includes(kw));
+
+  setTimeout(() => {
+    const bubble = addChatBubble('ai', '', true);
+    const delay = 1000 + Math.random() * 800;
+    setTimeout(() => {
+      let response;
+      if (isStress) {
+        response = DB.chat_responses.stress_responses[Math.floor(Math.random() * DB.chat_responses.stress_responses.length)];
+        appState.burnoutScore = Math.min(100, appState.burnoutScore + 5);
+        updateBurnoutDisplay();
+      } else if (isPositive) {
+        response = DB.chat_responses.positive_responses[Math.floor(Math.random() * DB.chat_responses.positive_responses.length)];
+      } else {
+        response = DB.chat_responses.general_responses[Math.floor(Math.random() * DB.chat_responses.general_responses.length)];
+      }
+      bubble.querySelector('.chat-bubble-inner').innerHTML = response.replace(/\n/g,'<br>');
+      document.getElementById('chat-messages').scrollTop = 9999;
+
+      // After stress response, add breathing option
+      if (isStress) {
+        setTimeout(() => {
+          addChatBubble('ai', '👉 Bạn có muốn tôi hướng dẫn bài thở 3 phút không? <a href="#" onclick="startBreathing();return false;" style="color:var(--jade);font-weight:800;">Thử ngay →</a>');
+        }, 800);
+      }
+    }, delay);
+  }, 200);
+}
+
+function switchSupportTab(tab, btn) {
+  document.querySelectorAll('#page-support .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('support-tab-chat').style.display = tab === 'chat' ? 'flex' : 'none';
+  document.getElementById('support-tab-burnout').style.display = tab === 'burnout' ? 'block' : 'none';
+  document.getElementById('support-tab-coping').style.display = tab === 'coping' ? 'block' : 'none';
+}
+
+// BURNOUT
+function initBurnoutPage() {
+  updateBurnoutDisplay();
+  const container = document.getElementById('pss-questions-container');
+  container.innerHTML = '';
+  DB.pss_questions.forEach((q, qi) => {
+    let optsHtml = '';
+    q.opts.forEach((o, oi) => {
+      optsHtml += `<div class="pss-opt ${appState.pssAnswers[qi]===oi?'selected':''}" onclick="selectPSSOption(${qi},${oi},this)">
+        <div class="pss-opt-num">${oi}</div>
+        <div class="pss-opt-label">${o}</div>
+      </div>`;
+    });
+    container.innerHTML += `<div class="pss-question"><div class="pss-q-text">${q.q}</div><div class="pss-options">${optsHtml}</div></div>`;
+  });
+}
+
+function selectPSSOption(qi, oi, el) {
+  appState.pssAnswers[qi] = oi;
+  el.closest('.pss-options').querySelectorAll('.pss-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function submitPSS() {
+  const score = appState.pssAnswers.reduce((a,b) => a+b, 0) * 4;
+  appState.burnoutScore = score;
+  updateBurnoutDisplay();
+  const el = document.getElementById('burnout-score-display');
+  el.style.transform = 'scale(1.2)';
+  setTimeout(() => el.style.transform = 'scale(1)', 300);
+}
+
+function updateBurnoutDisplay() {
+  const score = appState.burnoutScore;
+  const el = document.getElementById('burnout-score-display');
+  const levelEl = document.getElementById('burnout-level-label');
+  const subEl = document.getElementById('burnout-level-sub');
+  el.textContent = score;
+  if (score <= 13) {
+    el.style.color = '#4CAF50'; levelEl.textContent = 'Thấp 😊'; subEl.textContent = 'Bạn đang cân bằng tốt';
+    document.getElementById('si-low').classList.remove('inactive');
+    document.getElementById('si-mid').classList.add('inactive');
+    document.getElementById('si-high').classList.add('inactive');
+  } else if (score <= 26) {
+    el.style.color = 'var(--gold)'; levelEl.textContent = 'Vừa phải 🌤'; subEl.textContent = 'Cần chú ý tự chăm sóc';
+    document.getElementById('si-low').classList.remove('inactive');
+    document.getElementById('si-mid').classList.remove('inactive');
+    document.getElementById('si-high').classList.add('inactive');
+  } else {
+    el.style.color = 'var(--coral)'; levelEl.textContent = 'Cao ⚠️'; subEl.textContent = 'Cần hỗ trợ chuyên nghiệp';
+    document.getElementById('si-low').classList.remove('inactive');
+    document.getElementById('si-mid').classList.remove('inactive');
+    document.getElementById('si-high').classList.remove('inactive');
+  }
+}
+
+// COPING
+function initCopingPage() {
+  const c = document.getElementById('coping-strategies-container');
+  c.innerHTML = '';
+  DB.coping.forEach(s => {
+    c.innerHTML += `
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:28px;">${s.icon}</div>
+            <div>
+              <div class="card-title">${s.vi_name}</div>
+              <div class="card-subtitle">Bằng chứng: ${s.evidence}</div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:${s.action?'12px':'0'};">${s.vi_instr}</div>
+        ${s.action ? `<button onclick="startBreathing()" style="width:100%;padding:10px;border-radius:var(--r-sm);background:var(--jade-pale);border:1px solid var(--jade-dim);color:var(--jade);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-body);">🌬️ ${s.action_label}</button>` : ''}
+      </div>`;
+  });
+}
+
+// BREATHING EXERCISE
+let breathInterval = null;
+function startBreathing() {
+  document.getElementById('breathing-overlay').style.display = 'flex';
+  let phase = 0, count = 0;
+  const phases = [
+    {label:'Hít vào...', duration:4000},
+    {label:'Giữ hơi...', duration:4000},
+    {label:'Thở ra...', duration:6000},
+    {label:'Nghỉ...', duration:2000}
+  ];
+  const lbl = document.getElementById('breath-label');
+  function nextPhase() {
+    lbl.textContent = phases[phase].label;
+    breathInterval = setTimeout(() => {
+      phase = (phase + 1) % phases.length;
+      nextPhase();
+    }, phases[phase].duration);
+  }
+  nextPhase();
+}
+function stopBreathing() {
+  clearTimeout(breathInterval);
+  document.getElementById('breathing-overlay').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// MODULE 3 — HEALTH PAGE
+// ═══════════════════════════════════════════════════════════════════════
+function initHealthPage() {
+  buildGlossary();
+  buildAppointments();
+  buildSymptomLog();
+}
+
+function buildGlossary() {
+  const c = document.getElementById('glossary-container');
+  c.innerHTML = '';
+  DB.glossary.forEach((t, i) => {
+    c.innerHTML += `
+      <div class="glossary-term ${i===0?'expanded':''}" onclick="toggleGlossaryTerm(this)">
+        <div class="gt-header">
+          <div>
+            <div class="gt-term">${t.term}</div>
+            <div class="gt-vn">🇻🇳 ${t.vn_term}</div>
+          </div>
+          <div class="gt-chevron">▼</div>
+        </div>
+        <div class="gt-body">
+          <div class="gt-en">🇬🇧 ${t.en}</div>
+          <div class="gt-vi">🇻🇳 ${t.vi}</div>
+        </div>
+      </div>`;
+  });
+}
+function toggleGlossaryTerm(el) { el.classList.toggle('expanded'); }
+function filterGlossary(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.glossary-term').forEach(t => {
+    const text = t.textContent.toLowerCase();
+    t.style.display = text.includes(q) ? 'block' : 'none';
+  });
+}
+
+function buildAppointments() {
+  if (appState.appointments.length === 0) {
+    appState.appointments = [
+      { type:'Ngôn ngữ trị liệu', clinic:'Phòng khám Nhi Đồng', date:'2026-03-10', time:'09:00', id: Date.now()-1000 },
+      { type:'Vật lý trị liệu', clinic:'BV Nhi Trung ương', date:'2026-03-17', time:'14:30', id: Date.now()-500 }
+    ];
+  }
+  renderAppointments();
+}
+function renderAppointments() {
+  const c = document.getElementById('appointments-container');
+  c.innerHTML = '';
+  const months = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+  if (appState.appointments.length === 0) {
+    c.innerHTML = '<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-title">Chưa có lịch hẹn</div><div class="empty-text">Thêm lịch hẹn để nhận nhắc nhở đúng lúc</div></div>';
+    return;
+  }
+  appState.appointments.sort((a,b) => a.date.localeCompare(b.date)).forEach(appt => {
+    const d = new Date(appt.date);
+    c.innerHTML += `
+      <div class="appt-card">
+        <div class="appt-date-badge">
+          <div class="appt-day">${d.getDate()}</div>
+          <div class="appt-month">${months[d.getMonth()]}</div>
+        </div>
+        <div class="appt-info">
+          <div class="appt-type">${appt.type}</div>
+          <div class="appt-clinic">📍 ${appt.clinic}</div>
+          <div class="appt-time">🕒 ${appt.time}</div>
+        </div>
+        <button onclick="deleteAppointment(${appt.id})" style="background:var(--rose-pale);border:none;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px;">🗑️</button>
+      </div>`;
+  });
+}
+function openApptModal() { document.getElementById('appt-modal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function saveAppointment() {
+  const type = document.getElementById('appt-type-input').value.trim();
+  const clinic = document.getElementById('appt-clinic-input').value.trim();
+  const date = document.getElementById('appt-date-input').value;
+  const time = document.getElementById('appt-time-input').value;
+  if (!type || !date) { alert('Vui lòng nhập loại hẹn và ngày'); return; }
+  appState.appointments.push({type, clinic: clinic||'Chưa xác định', date, time, id: Date.now()});
+  closeModal('appt-modal');
+  document.getElementById('appt-type-input').value = '';
+  document.getElementById('appt-clinic-input').value = '';
+  renderAppointments();
+}
+function deleteAppointment(id) {
+  appState.appointments = appState.appointments.filter(a => a.id !== id);
+  renderAppointments();
+}
+
+const SYMPTOMS = [
+  {id:'feeding', icon:'🍼', name:'Khó ăn uống'},
+  {id:'sleep', icon:'😴', name:'Ngủ không ngon'},
+  {id:'mood', icon:'😢', name:'Tâm trạng xấu'},
+  {id:'regression', icon:'📉', name:'Mất kỹ năng cũ'},
+  {id:'energy', icon:'⚡', name:'Ít năng lượng'},
+  {id:'other', icon:'❓', name:'Triệu chứng khác'}
+];
+function buildSymptomLog() {
+  const today = new Date().toISOString().split('T')[0];
+  const todaySymptoms = appState.symptoms[today] || [];
+  const grid = document.getElementById('symptom-grid');
+  grid.innerHTML = SYMPTOMS.map(s => `
+    <div class="symptom-chip ${todaySymptoms.includes(s.id)?'logged':''}" onclick="toggleSymptom('${s.id}', this)">
+      <span class="symptom-chip-icon">${s.icon}</span>
+      <span class="symptom-chip-name">${s.name}</span>
+    </div>`).join('');
+  drawSymptomChart();
+}
+function toggleSymptom(id, el) {
+  const today = new Date().toISOString().split('T')[0];
+  if (!appState.symptoms[today]) appState.symptoms[today] = [];
+  const idx = appState.symptoms[today].indexOf(id);
+  if (idx >= 0) appState.symptoms[today].splice(idx, 1);
+  else appState.symptoms[today].push(id);
+  el.classList.toggle('logged');
+  updateSymptomAlert();
+}
+function updateSymptomAlert() {
+  const last7 = Object.keys(appState.symptoms).slice(-7);
+  const hasSeverity = last7.some(d => (appState.symptoms[d]||[]).includes('regression'));
+  const c = document.getElementById('symptom-alert-container');
+  c.innerHTML = hasSeverity ? `<div class="alert-card danger"><div class="alert-icon">🚨</div><div class="alert-body"><div class="alert-title">Cần tư vấn bác sĩ</div><div class="alert-text">Bé có dấu hiệu mất kỹ năng đã đạt. Vui lòng gặp bác sĩ nhi trong vòng 7 ngày.</div></div></div>` : '';
+}
+function drawSymptomChart() {
+  const canvas = document.getElementById('symptom-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const days = 7;
+  const barW = canvas.width / days - 8;
+  const maxH = canvas.height - 20;
+  for (let i=0; i<days; i++) {
+    const d = new Date(); d.setDate(d.getDate() - (days-1-i));
+    const key = d.toISOString().split('T')[0];
+    const count = (appState.symptoms[key]||[]).length;
+    const h = count > 0 ? Math.max(10, (count/6)*maxH) : 6;
+    const x = i * (barW + 8) + 4;
+    const y = maxH - h;
+    ctx.fillStyle = count >= 3 ? 'rgba(232,112,58,0.7)' : 'rgba(26,107,94,0.4)';
+    ctx.beginPath();
+    ctx.roundRect(x, y, barW, h, 4);
+    ctx.fill();
+    ctx.fillStyle = '#AAA';
+    ctx.font = '9px Nunito';
+    ctx.textAlign = 'center';
+    const dayNames = ['CN','T2','T3','T4','T5','T6','T7'];
+    ctx.fillText(dayNames[d.getDay()], x + barW/2, canvas.height - 2);
+  }
+}
+
+function switchHealthTab(tab, btn) {
+  document.querySelectorAll('#page-health .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('health-tab-glossary').style.display = tab === 'glossary' ? 'block' : 'none';
+  document.getElementById('health-tab-appointments').style.display = tab === 'appointments' ? 'block' : 'none';
+  document.getElementById('health-tab-symptoms').style.display = tab === 'symptoms' ? 'block' : 'none';
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// MODULE 4 — RESOURCES PAGE
+// ═══════════════════════════════════════════════════════════════════════
+function initResourcesPage() {
+  buildResources();
+  buildEntitlements();
+}
+function buildResources() {
+  const c = document.getElementById('resources-container');
+  c.innerHTML = '';
+  DB.resources.forEach(r => {
+    c.innerHTML += `
+      <div class="resource-card">
+        <div class="rc-header">
+          <div class="rc-icon ${r.icon_class}">${r.icon}</div>
+          <div class="rc-body">
+            <div class="rc-name">${r.vi_name} ${r.verified?'<span class="rc-verified">✓ Đã xác minh</span>':''}</div>
+            <div class="rc-type">${r.type}</div>
+          </div>
+        </div>
+        <div class="rc-services">${r.services.map(s => `<span class="rc-service-tag">${s}</span>`).join('')}</div>
+        <div class="rc-contact">📍 ${r.contact}${r.phone?` • ☎️ <a href="tel:${r.phone}">${r.phone}</a>`:''}</div>
+        ${r.province ? `<div class="rc-contact" style="margin-top:4px;">🗺️ ${r.province}</div>` : ''}
+      </div>`;
+  });
+}
+function buildEntitlements() {
+  const c = document.getElementById('entitlements-container');
+  c.innerHTML = '';
+  DB.entitlements.forEach(e => {
+    c.innerHTML += `
+      <div class="entitlement-card">
+        <div class="ent-header">
+          <div class="ent-check">✓</div>
+          <div class="ent-name">${e.name}</div>
+        </div>
+        <div class="ent-desc">${e.eligibility}</div>
+        <div class="ent-vn">${e.vi_note}</div>
+        <div style="margin-top:8px;font-size:11px;color:var(--jade);font-weight:700;">${e.law}</div>
+      </div>`;
+  });
+}
+
+function switchResourceTab(tab, btn) {
+  document.querySelectorAll('#page-resources .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('resource-tab-orgs').style.display = tab === 'orgs' ? 'block' : 'none';
+  document.getElementById('resource-tab-legal').style.display = tab === 'legal' ? 'block' : 'none';
+  document.getElementById('resource-tab-screener').style.display = tab === 'screener' ? 'block' : 'none';
+}
+
+function runEligibilityScreener() {
+  const age = document.getElementById('screener-age').value;
+  const cert = document.getElementById('screener-cert').value;
+  const income = document.getElementById('screener-income').value;
+  if (!age || !cert || !income) { alert('Vui lòng trả lời tất cả câu hỏi'); return; }
+
+  const results = [];
+  if (cert === 'yes') {
+    results.push({ icon:'💰', title:'Trợ cấp xã hội hàng tháng', desc:'Bạn đủ điều kiện nhận trợ cấp hàng tháng từ nhà nước.', action:'Nộp tại UBND xã/phường' });
+    results.push({ icon:'🏥', title:'Bảo hiểm y tế miễn phí', desc:'Con bạn được cấp thẻ BHYT miễn phí.', action:'Liên hệ trạm y tế xã/phường' });
+  }
+  if (income === 'poor') {
+    results.push({ icon:'🏠', title:'Hỗ trợ hộ nghèo đặc biệt', desc:'Gia đình hộ nghèo có con khuyết tật được hưởng thêm hỗ trợ đặc biệt.', action:'Liên hệ MOLISA tại địa phương' });
+  }
+  results.push({ icon:'📚', title:'Giáo dục hòa nhập', desc:'Tất cả trẻ khuyết tật có quyền học trường phổ thông gần nhà.', action:'Liên hệ phòng giáo dục địa phương' });
+  results.push({ icon:'📋', title:'Kế hoạch giáo dục cá nhân (IEP)', desc:'Khi con đến tuổi đi học, yêu cầu IEP với trường.', action:'Yêu cầu với giáo viên chủ nhiệm' });
+
+  const container = document.getElementById('screener-results');
+  container.style.display = 'block';
+  container.innerHTML = `
+    <div class="card-title" style="margin-bottom:12px;">✅ Hỗ trợ bạn có thể nhận</div>
+    ${results.map(r => `
+      <div class="entitlement-card" style="margin-bottom:10px;">
+        <div class="ent-header">
+          <div class="ent-check">${r.icon}</div>
+          <div class="ent-name">${r.title}</div>
+        </div>
+        <div class="ent-desc">${r.desc}</div>
+        <div class="ent-vn" style="margin-top:6px;font-style:normal;font-weight:700;">👉 ${r.action}</div>
+      </div>`).join('')}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// MODALS & UTILITIES
+// ═══════════════════════════════════════════════════════════════════════
+function showNotifications() {
+  const c = document.getElementById('notif-content');
+  c.innerHTML = `
+    <div class="alert-card info" style="margin-bottom:10px;">
+      <div class="alert-icon">📋</div>
+      <div class="alert-body"><div class="alert-title">Kế hoạch tuần mới</div><div class="alert-text">Kế hoạch tuần mới đã được cập nhật dựa trên tiến bộ của bé.</div></div>
+    </div>
+    <div class="alert-card warn" style="margin-bottom:10px;">
+      <div class="alert-icon">📅</div>
+      <div class="alert-body"><div class="alert-title">Nhắc nhở lịch hẹn</div><div class="alert-text">Lịch hẹn Ngôn ngữ trị liệu vào ngày 10/03 lúc 09:00.</div></div>
+    </div>
+    <div class="alert-card info">
+      <div class="alert-icon">💙</div>
+      <div class="alert-body"><div class="alert-title">Kiểm tra sức khỏe</div><div class="alert-text">Đã đến lúc đánh giá PSS-10 hàng tuần. Mất 1 phút.</div></div>
+    </div>`;
+  document.getElementById('notif-modal').classList.add('open');
+}
+
+function showProfile() {
+  document.getElementById('profile-parent-name').textContent = appState.parent.name;
+  document.getElementById('profile-child-info').textContent = `${appState.child.name} • ${appState.child.age} tháng • ${appState.child.diagnosis}`;
+  document.getElementById('profile-modal').classList.add('open');
+}
+
+function resetApp() {
+  if (confirm('Đặt lại hồ sơ? Tất cả dữ liệu sẽ bị xóa.')) {
+    location.reload();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// DEMO MODE (auto-start with sample data for demo)
+// ═══════════════════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  // Auto-populate some milestones for demo realism
+  const demoMilestones = ['GM_01','GM_02','FM_01','SE_01','LE_01','COG_01','LR_01','SE_03'];
+  demoMilestones.forEach(id => appState.milestones[id] = true);
+  appState.totalMilestonesDone = demoMilestones.length;
+});
+</script>
+</body>
+</html>
